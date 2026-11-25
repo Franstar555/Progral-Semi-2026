@@ -6,7 +6,7 @@
                 Busqueda de Alumnos
 
                 <div class="ms-auto">
-                    <button data-ng-form="alumno" type="button" class="btn-close" aria-label="Close"></button>
+                    <button data-form="alumno" type="button" class="btn-close" aria-label="Close"></button>
                 </div>
             </div>
         </div>
@@ -53,7 +53,7 @@ txtBuscarAlumno.addEventListener('keyup', (e: KeyboardEvent) => {
 });
 
 async function listarAlumnos(buscar: string = '') {
-        let alumnos: Alumno[] = await obtenerAlumnos(buscar),
+    let alumnos = await obtenerDatos(buscar, 'Alumnos'),
             filas = '';
 
         alumnos.forEach((alumno: Alumno) => {

@@ -1,0 +1,98 @@
+﻿
+<form id="frmBusquedaMateria">
+    <div class="card theme-secondary" style="min-width:700px;">
+        <div class="card-header">
+            <div class="d-flex">
+                Busqueda de Materias
+
+                <div class="ms-auto">
+                    <button data-form="materia" type="button" class="btn-close" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <table id="tblConsultaMaterias" class="table table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th colspan="6">
+                            <input type="search" class="form-control" placeholder="Buscar materias por codigo, nombre" name="txtBuscarMateria" id="txtBuscarMateria" />
+                        </th>
+                    </tr>
+                    <tr>
+                        <th>CODIGO</th>
+                        <th>NOMBRE</th>
+                        <th>DIRECCION</th>
+                        <th>TELEFONO</th>
+                        <th>EMAIL</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+
+<script>interface Materia {
+        idMateria: number;
+        codigo: string;
+        nombre: string;
+        direccion: string;
+        telefono: string;
+        email: string;
+}
+
+const txtBuscarMateria = document.getElementById('txtBuscarMateria') as HTMLInputElement;
+
+listarMaterias();
+
+txtBuscarMateria.addEventListener('keyup', (e: KeyboardEvent) => {
+        listarMaterias(txtBuscarMateria.value);
+});
+
+async function listarMaterias(buscar: string = '') {
+    let materias = await obtenerDatos(buscar, 'Materias'),
+            filas = '';
+
+        materias.forEach((materia: Materia) => {
+            filas += `
+                <tr onClick='mostrarDatosMateria(${JSON.stringify(materia)})'>
+                    <td>${materia.codigo}</td>
+                    <td>${materia.nombre}</td>
+                    <td>${materia.uv}</td>
+                    <td>
+                        <input type="button" onClick='eliminarMateria(${JSON.stringify(materia)}, event)' class="btn btn-outline-danger btn-sm" value="DEL" />
+                    </td>
+                </tr>
+            `;
+        });
+
+        const tabla = document.querySelector<HTMLTableElement>("#tblConsultaMaterias > tbody");
+
+        if (tabla) {
+            tabla.innerHTML = filas;
+        }
+}
+
+async function eliminarMateria(materia: Materia, e: MouseEvent) {
+        e.preventDefault();
+
+        if (confirm(`Esta seguro de eliminar ${materia.nombre.trim()}?`)) {
+            const respuesta = await fetch(`/api/Materias/${materia.idMateria}`, {
+                method: 'DELETE',
+                headers: { "Content-Type": "application/json" }
+            }), datos = await respuesta.text();
+
+            if (datos && datos.length > 0) {
+                alert(`Error ${datos}`);
+                return;
+            }
+
+            listarMaterias(txtBuscarMateria.value || '');
+        }
+}
+
+function mostrarDatosMateria(materia: Materia) {
+        modificarMateria(materia);
+}</script>

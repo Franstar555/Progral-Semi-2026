@@ -12,5 +12,7 @@ namespace webApp.Models
         public string direccion { get; set; }
         public string telefono { get; set; }
         public string email { get; set; }
+        //Relacion con la tabla matricula
+        public ICollection<Matricula>? Matriculas { get; set; }
     }
 }

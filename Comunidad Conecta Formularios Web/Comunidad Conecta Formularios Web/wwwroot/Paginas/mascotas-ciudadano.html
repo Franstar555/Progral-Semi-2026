@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#172d50"><title>Mascotas | Comunidad Conecta</title>
+<link rel="stylesheet" href="/css/estilos.css"><link rel="stylesheet" href="/css/inicio.css"><link rel="stylesheet" href="/css/ciudadano-modulos.css">
+<link rel="stylesheet" href="/css/mascotas-ciudadano.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio pagina-ciudadano pagina-ciudadano-mascotas">
+<aside class="barra-lateral"><a href="/paginas/inicio-ciudadano.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a><p class="menu-titulo">MI ESPACIO</p>        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio-ciudadano.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <a href="/paginas/oportunidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Para mí</a>
+            <a href="/paginas/solicitar-ayuda.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitar ayuda</a>
+            <a href="/paginas/ofrecer-ayuda-ciudadano.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofrecer ayuda</a>
+            <a href="/paginas/donaciones-ciudadano.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes-ciudadano.html" class="enlace-menu"><span aria-hidden="true">⚑</span> Reportar problema</a>
+            <a href="/paginas/mascotas-ciudadano.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">♧</span> Mascotas</a>
+            <a href="/paginas/actividades-ciudadano.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav><div class="lateral-inferior"><div class="ayuda-card"><strong>Ayudemos a reunirlos</strong><p>Comparte información útil y respetuosa sobre mascotas.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div></aside>
+<main class="zona-principal"><header class="barra-superior"><div><p class="miga">COMUNIDAD / PARTICIPACIÓN</p><h1>Mascotas perdidas y encontradas</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+<section class="cm-contenido"><div class="cm-intro"><div><span class="cm-etiqueta">CUIDAR TAMBIÉN ES CONECTAR</span><h2>Ayuda a proteger a las mascotas</h2><p>Consulta los reportes comunitarios y publica un aviso si perdiste, encontraste o buscas dar en adopción una mascota.</p></div><button class="cm-btn" id="btnNueva">+ Publicar reporte</button></div>
+<section class="cm-resumen"><article><span>Reportes visibles</span><strong id="total">0</strong></article><article><span>Perdidas</span><strong id="perdidas">0</strong></article><article><span>Encontradas / adopción</span><strong id="encontradas">0</strong></article></section>
+<section class="cm-panel"><div class="cm-panel-cabecera"><div><h2>Reportes de la comunidad</h2><p>Los datos de contacto privados de los propietarios no se muestran en este listado.</p></div><div class="cm-filtros"><input type="search" id="buscar" placeholder="Buscar por nombre, tipo o color..." aria-label="Buscar reportes"><select id="filtroEstado" aria-label="Filtrar reportes"><option value="">Todos los estados</option><option value="Perdida">Perdidas</option><option value="Encontrada">Encontradas</option><option value="En adopción">En adopción</option></select></div></div><p id="mensajePagina" class="cm-mensaje" role="status" aria-live="polite"></p><div id="lista" class="cm-lista"><p class="cm-cargando">Cargando reportes...</p></div></section>
+<div class="cm-notice"><strong>Privacidad y seguridad</strong>No publiques números de teléfono, domicilios particulares ni datos personales en la descripción. Coordina cualquier encuentro en un lugar público y seguro.</div><footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer></section></main>
+<dialog id="modalDetalles" class="cm-detalles-modal" aria-labelledby="detalleTitulo">
+    <section class="cm-detalles-contenido">
+        <header class="cm-detalles-cabecera">
+            <div>
+                <p class="miga">DETALLES DEL REPORTE</p>
+                <h2 id="detalleTitulo">Mascota</h2>
+            </div>
+            <button type="button" id="cerrarDetalles" class="cm-cerrar-detalles" aria-label="Cerrar detalles">×</button>
+        </header>
+        <div id="detalleMedia" class="cm-detalles-media"></div>
+        <div id="detalleDatos" class="cm-detalles-datos"></div>
+        <section class="cm-detalles-descripcion">
+            <h3>Descripción completa</h3>
+            <p id="detalleDescripcion"></p>
+        </section>
+        <footer class="cm-detalles-pie">
+            <button type="button" id="cerrarDetallesPie" class="cm-btn">Cerrar</button>
+        </footer>
+    </section>
+</dialog>
+
+<dialog id="modal" class="cm-modal"><form id="form" class="cm-form"><div class="cm-modal-cabecera"><div><p class="miga">MI PARTICIPACIÓN</p><h2 id="tituloModal">Nuevo reporte de mascota</h2></div><button type="button" id="cerrar" class="cm-cerrar" aria-label="Cerrar">×</button></div><input type="hidden" id="id"><div class="cm-campo"><label for="nombre">Nombre de la mascota (opcional)</label><input id="nombre" maxlength="50"></div><div class="cm-campo"><label for="tipo">Tipo de mascota</label><input id="tipo" maxlength="30" required placeholder="Ej. Perro, gato"></div><div class="cm-campo"><label for="raza">Raza (opcional)</label><input id="raza" maxlength="50"></div><div class="cm-campo"><label for="color">Color o señas particulares</label><input id="color" maxlength="50"></div><div class="cm-campo"><label for="estado">Tipo de reporte</label><select id="estado" required><option value="Perdida">Mascota perdida</option><option value="Encontrada">Mascota encontrada</option><option value="En adopción">En adopción</option></select></div><div class="cm-campo"><label for="descripcion">Descripción</label><textarea id="descripcion" rows="4" maxlength="500" placeholder="Incluye características y referencias generales, sin datos privados."></textarea></div><div class="cm-campo"><label for="foto">Fotografía (opcional, máximo 5 MB)</label><input id="foto" type="file" accept="image/jpeg,image/png,image/webp"><small>Formatos permitidos: JPG, PNG y WEBP.</small><img id="vistaFoto" class="cm-foto" alt="Vista previa" hidden></div><p id="mensajeForm" class="cm-mensaje" role="status"></p><div class="cm-modal-acciones"><button type="button" id="cancelar" class="cm-btn cm-btn-sec">Cancelar</button><button type="submit" id="guardar" class="cm-btn">Publicar reporte</button></div></form></dialog>
+<script src="/js/ciudadano-api.js"></script><script src="/js/mascotas-ciudadano.js"></script><script src="/js/sesion.js"></script>
+</body></html>

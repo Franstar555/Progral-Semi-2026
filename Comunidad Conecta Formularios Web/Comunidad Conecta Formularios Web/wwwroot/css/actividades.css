@@ -1,0 +1,452 @@
+﻿
+/* =========================================
+   ACTIVIDADES COMUNITARIAS
+   Estilos exclusivos del módulo
+========================================= */
+
+/* Encabezado */
+
+.modulo-intro {
+    margin-bottom: 28px;
+}
+
+    .modulo-intro h2 {
+        color: #172d50;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.4px;
+    }
+
+    .modulo-intro p {
+        max-width: 650px;
+        color: #78869a;
+        font-size: 13px;
+        margin-top: 8px;
+        line-height: 1.7;
+    }
+
+/* Botón principal */
+
+.btn-crear {
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: #214e83;
+    box-shadow: 0 3px 8px rgba(33, 78, 131, 0.13);
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+    .btn-crear:hover {
+        background: #173b67;
+        box-shadow: 0 5px 12px rgba(33, 78, 131, 0.2);
+        transform: translateY(-1px);
+    }
+
+    .btn-crear:active {
+        transform: translateY(0);
+    }
+
+/* Tarjetas de resumen */
+
+.resumen-donaciones {
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.resumen-card {
+    padding: 23px;
+    border: 1px solid #e3e9f1;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(23, 45, 80, 0.025);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .resumen-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 7px 18px rgba(23, 45, 80, 0.06);
+    }
+
+    .resumen-card span {
+        color: #78869a;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .resumen-card strong {
+        color: #172d50;
+        font-size: 29px;
+        font-weight: 750;
+        letter-spacing: -0.7px;
+        margin-top: 12px;
+    }
+
+/* Contenedor del listado */
+
+.tabla-contenedor {
+    border: 1px solid #e1e8f1;
+    border-radius: 13px;
+    box-shadow: 0 4px 16px rgba(23, 45, 80, 0.025);
+}
+
+.tabla-cabecera {
+    padding: 25px 24px 17px;
+}
+
+    .tabla-cabecera h3 {
+        color: #172d50;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+    }
+
+    .tabla-cabecera p {
+        font-size: 12px;
+    }
+
+/* Búsqueda y filtros */
+
+.filtros {
+    padding: 0 24px 21px;
+    gap: 13px;
+}
+
+.busqueda {
+    border-color: #dfe6ef;
+    border-radius: 9px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .busqueda:focus-within {
+        border-color: #2868a5;
+        box-shadow: 0 0 0 3px rgba(40, 104, 165, 0.09);
+    }
+
+    .busqueda input {
+        font-size: 12px;
+    }
+
+        .busqueda input::placeholder {
+            color: #9aa6b6;
+        }
+
+.filtros select {
+    border-color: #dfe6ef;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .filtros select:focus {
+        outline: none;
+        border-color: #2868a5;
+        box-shadow: 0 0 0 3px rgba(40, 104, 165, 0.09);
+    }
+
+/* Tabla */
+
+.tabla-scroll th {
+    padding: 15px 17px;
+    color: #718198;
+    background: #f5f7fb;
+    font-size: 10px;
+    letter-spacing: 0.65px;
+}
+
+.tabla-scroll td {
+    padding: 17px;
+    color: #526176;
+    font-size: 12px;
+    transition: background 0.15s;
+}
+
+.tabla-scroll tbody tr {
+    transition: background 0.15s;
+}
+
+    .tabla-scroll tbody tr:hover {
+        background: #f8faff;
+    }
+
+/* Nombre de la actividad */
+
+.nombre-registro {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.registro-icono {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf1fa;
+    color: #2868a5;
+    font-size: 18px;
+}
+
+.nombre-registro strong {
+    color: #26364b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.nombre-registro small {
+    display: block;
+    margin-top: 4px;
+    color: #8a98aa;
+    font-size: 10px;
+}
+
+/* Cupos */
+
+.cupos-actividad {
+    color: #26364b;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+    .cupos-actividad small {
+        display: block;
+        margin-top: 4px;
+        color: #8a98aa;
+        font-size: 10px;
+        font-weight: 400;
+    }
+
+/* Estados */
+
+.estado {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estado-programada {
+    color: #95651b;
+    background: #fff0d9;
+}
+
+.estado-en-curso {
+    color: #2868a5;
+    background: #e5effc;
+}
+
+.estado-finalizada {
+    color: #237446;
+    background: #e3f5e9;
+}
+
+.estado-cancelada {
+    color: #b52c2c;
+    background: #fde8e8;
+}
+
+/* Acciones */
+
+.acciones {
+    display: flex;
+    gap: 7px;
+}
+
+.btn-accion {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+    .btn-accion:hover {
+        border-color: #c6d8ee;
+        background: #eaf1fa;
+        color: #214e83;
+    }
+
+    .btn-accion.eliminar:hover {
+        border-color: #f2cccc;
+        background: #fff0f0;
+        color: #bd3434;
+    }
+
+/* Sin resultados */
+
+.sin-resultados {
+    text-align: center;
+    padding: 35px !important;
+    color: #78869a !important;
+}
+
+/* Pie de tabla */
+
+.tabla-pie {
+    padding: 17px 24px;
+    background: white;
+    font-size: 11px;
+}
+
+    .tabla-pie button {
+        transition: color 0.2s;
+    }
+
+        .tabla-pie button:hover {
+            color: #173b67;
+            text-decoration: underline;
+        }
+
+/* Formulario modal */
+
+.modal-cabecera {
+    margin-bottom: 27px;
+}
+
+    .modal-cabecera h2 {
+        font-size: 22px;
+        letter-spacing: -0.4px;
+    }
+
+.btn-cerrar {
+    transition: background 0.2s, color 0.2s;
+}
+
+    .btn-cerrar:hover {
+        background: #e5eaf1;
+        color: #172d50;
+    }
+
+.form-grid textarea {
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+    .form-grid input:focus,
+    .form-grid select:focus,
+    .form-grid textarea:focus {
+        outline: none;
+        border-color: #2868a5;
+        box-shadow: 0 0 0 3px rgba(40, 104, 165, 0.09);
+    }
+
+    .form-grid input::placeholder,
+    .form-grid textarea::placeholder {
+        color: #9aa6b6;
+    }
+
+/* Accesibilidad */
+
+.btn-crear:focus-visible,
+.btn-accion:focus-visible,
+.btn-cerrar:focus-visible,
+.tabla-pie button:focus-visible {
+    outline: 3px solid rgba(40, 104, 165, 0.3);
+    outline-offset: 2px;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 1100px) {
+    .tabla-scroll {
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .modulo-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .modulo-intro h2 {
+            font-size: 20px;
+        }
+
+    .filtros {
+        padding: 0 18px 18px;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+        .filtros select {
+            width: 100%;
+        }
+
+    .resumen-donaciones {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .resumen-card {
+        padding: 19px;
+    }
+
+    .tabla-cabecera {
+        padding: 21px 18px 15px;
+    }
+
+    .tabla-pie {
+        padding: 15px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .modal-acciones {
+        flex-direction: column-reverse;
+    }
+
+        .modal-acciones button {
+            width: 100%;
+        }
+
+    .tabla-pie {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* Mensajes con tipo */
+
+.mensaje.error {
+    color: #c0392b;
+}
+
+.mensaje.exito {
+    color: #25834f;
+}
+
+/* Participantes y asistencia */
+
+    .modal-participantes .texto-ayuda {
+        margin: 8px 0 0;
+    }
+
+    .modal-participantes .tabla-scroll {
+        margin-top: 12px;
+    }
+
+.nota-participantes {
+    margin-top: 14px !important;
+    font-size: 11px;
+}
+
+html[data-theme="dark"] .mensaje.error {
+    color: #ff9e9e;
+}
+
+html[data-theme="dark"] .mensaje.exito {
+    color: #8fe0b0;
+}
+
+
+/* Cuatro acciones por actividad (ver, participantes, editar, eliminar) en una cuadrícula 2 x 2 */
+
+#tablaActividades .acciones {
+    display: grid;
+    grid-template-columns: repeat(2, 32px);
+    gap: 6px;
+}

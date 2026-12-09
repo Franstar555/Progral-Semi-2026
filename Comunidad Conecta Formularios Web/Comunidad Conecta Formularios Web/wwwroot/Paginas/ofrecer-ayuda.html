@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofrecer ayuda | Comunidad Conecta</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modulos.css">
+    <link rel="stylesheet" href="/css/ofrecer-ayuda.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+
+<body class="pagina-inicio">
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral">
+
+        <a href="/paginas/inicio.html" class="marca">
+            <span class="marca-icono">CC</span>
+            <span class="marca-texto">
+                <strong>Comunidad</strong>
+                <strong>Conecta<span class="punto">.</span></strong>
+            </span>
+        </a>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+
+        <div class="lateral-inferior">
+            <div class="ayuda-card">
+                <strong>¿Necesitas ayuda?</strong>
+                <p>Estamos aquí para apoyarte.</p>
+            </div>
+
+            <a href="/" class="enlace-menu enlace-salir" id="btnCerrarSesion">
+                <span>↪</span> Cerrar sesión
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="zona-principal">
+
+        <header class="barra-superior">
+            <div>
+                <p class="miga">COMUNIDAD / GESTIÓN</p>
+                <h1>Ofrecer ayuda</h1>
+            </div>
+
+            <a href="/paginas/perfil.html"
+               class="perfil enlace-perfil"
+               title="Ver mi perfil">
+
+                <div class="avatar">CC</div>
+
+                <div class="perfil-info">
+                    <strong>Mi cuenta</strong>
+                    <span>Ver mi perfil</span>
+                </div>
+
+            </a>
+        </header>
+
+        <section class="contenido-inicio">
+
+            <!-- INTRODUCCIÓN -->
+            <div class="acciones-intro">
+
+                <button type="button"
+                        class="btn-crear btn-vincular-ayuda"
+                        id="btnNuevaAyuda">
+                    + Vincular solicitud y oferta
+                </button>
+
+                <button type="button"
+                        class="btn-crear"
+                        id="btnNuevaOferta">
+                    + Nueva oferta
+                </button>
+
+            </div>
+
+            <!-- TARJETAS DE RESUMEN -->
+            <section class="resumen-donaciones">
+
+                <article class="resumen-card">
+                    <span>Total de ofertas</span>
+                    <strong id="totalOfertas">0</strong>
+                </article>
+
+                <article class="resumen-card">
+                    <span>Ofertas disponibles</span>
+                    <strong id="ofertasDisponibles">0</strong>
+                </article>
+
+                <article class="resumen-card">
+                    <span>Ofertas finalizadas</span>
+                    <strong id="ofertasFinalizadas">0</strong>
+                </article>
+
+            </section>
+
+            <!-- LISTADO -->
+            <section class="tabla-contenedor">
+
+                <div class="tabla-cabecera">
+                    <h3>Listado de ofertas</h3>
+                    <p>
+                        Consulta, busca y administra las ayudas
+                        ofrecidas por los miembros de la comunidad.
+                    </p>
+                </div>
+
+                <!-- BÚSQUEDA Y FILTROS -->
+                <div class="filtros">
+
+                    <div class="busqueda">
+                        <span aria-hidden="true">⌕</span>
+
+                        <input type="search"
+                               id="buscarOferta"
+                               placeholder="Buscar por título, usuario o categoría..."
+                               aria-label="Buscar ofertas">
+                    </div>
+
+                    <select id="filtroCategoria" aria-label="Filtrar por categoría">
+                        <option value="">Todas las categorías</option>
+                    </select>
+
+                    <select id="filtroEstado" aria-label="Filtrar por estado">
+                        <option value="">Todos los estados</option>
+                    </select>
+
+                </div>
+
+                <!-- TABLA -->
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Oferta</th>
+                                <th>Usuario</th>
+                                <th>Categoría</th>
+                                <th>Ubicación</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaOfertas">
+                            <tr>
+                                <td colspan="7" class="sin-resultados">
+                                    No hay ofertas para mostrar.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- PIE DE TABLA DE OFERTAS -->
+                <div class="tabla-pie">
+
+                    <span id="textoResultados">
+                        Mostrando 0 registros
+                    </span>
+
+                    <button type="button" id="btnLimpiarFiltros">
+                        Limpiar filtros
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- =====================================
+             SEGUIMIENTO DE AYUDAS
+             ===================================== -->
+
+            <section class="tabla-contenedor seguimiento-ayudas">
+
+                <div class="tabla-cabecera">
+                    <h3>Seguimiento de ayudas</h3>
+                    <p>
+                        Consulta las solicitudes vinculadas con ofertas
+                        y administra su proceso de atención.
+                    </p>
+                </div>
+
+                <div class="tabla-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Folio</th>
+                                <th>Solicitud y solicitante</th>
+                                <th>Oferta y oferente</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaAyudas">
+                            <tr>
+                                <td colspan="6" class="sin-resultados">
+                                    Cargando registros de ayudas...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tabla-pie">
+                    <span id="textoResultadosAyudas">
+                        Mostrando 0 registros
+                    </span>
+                </div>
+
+            </section>
+
+            <footer class="pie-inicio">
+                Comunidad Conecta © 2026 · Unidos para ayudar
+            </footer>
+
+        </section>
+    </main>
+
+    <!-- MODAL CREAR / EDITAR -->
+    <dialog id="modalOferta" class="modal">
+
+        <form id="formOferta">
+
+            <div class="modal-cabecera">
+                <div>
+                    <p class="miga">GESTIÓN DE REGISTROS</p>
+                    <h2 id="tituloModal">Nueva oferta</h2>
+                </div>
+
+                <button type="button"
+                        class="btn-cerrar"
+                        id="btnCerrar"
+                        aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+            <input type="hidden" id="ofertaId">
+
+            <div class="form-grid">
+
+                <div class="campo campo-completo">
+                    <label for="tituloOferta">Título de la oferta</label>
+                    <input type="text"
+                           id="tituloOferta"
+                           maxlength="100"
+                           placeholder="Ej. Clases gratuitas de matemáticas"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="usuarioOferta">Usuario oferente</label>
+                    <select id="usuarioOferta" required>
+                        <option value="">Selecciona un usuario</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="categoriaOferta">Categoría</label>
+                    <select id="categoriaOferta" required>
+                        <option value="">Selecciona una categoría</option>
+                    </select>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="descripcionOferta">Descripción</label>
+                    <textarea id="descripcionOferta"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Describe qué ayuda puedes ofrecer..."
+                              required></textarea>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="ubicacionOferta">Ubicación (opcional)</label>
+
+                    <select id="ubicacionOferta">
+                        <option value="">Sin ubicación específica</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="fechaOferta">Fecha de publicación</label>
+                    <input type="date"
+                           id="fechaOferta"
+                           required>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label>Estado de la oferta</label>
+
+                    <small class="campo-ayuda">
+                        El estado se administra automáticamente según
+                        las ayudas vinculadas y su situación.
+                    </small>
+                </div>
+
+            </div>
+
+            <p id="mensajeOferta" class="mensaje" role="status"></p>
+
+            <div class="modal-acciones">
+
+                <button type="button"
+                        class="btn-cancelar"
+                        id="btnCancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-crear">
+                    Guardar oferta
+                </button>
+
+            </div>
+
+        </form>
+    </dialog>
+    <!-- =====================================
+         MODAL VINCULAR AYUDA
+    ===================================== -->
+
+    <dialog id="modalAyuda" class="modal">
+
+        <form id="formularioAyuda">
+
+            <div class="modal-cabecera">
+                <div>
+                    <p class="miga">GESTIÓN DE AYUDAS</p>
+                    <h2>Vincular solicitud y oferta</h2>
+                </div>
+
+                <button type="button"
+                        class="btn-cerrar"
+                        id="btnCerrarAyuda"
+                        aria-label="Cerrar">
+                    ×
+                </button>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="campo campo-completo">
+                    <label for="solicitudAyuda">
+                        Solicitud de ayuda
+                    </label>
+
+                    <select id="solicitudAyuda" required>
+                        <option value="">
+                            Selecciona una solicitud
+                        </option>
+                    </select>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="ofertaAyuda">
+                        Oferta que atenderá la solicitud
+                    </label>
+
+                    <select id="ofertaAyuda" required>
+                        <option value="">
+                            Selecciona una oferta
+                        </option>
+                    </select>
+                </div>
+
+            </div>
+
+            <p class="campo-ayuda">
+                Al vincularlos, la ayuda se registrará como
+                En proceso y se sincronizarán los estados
+                de la solicitud y de la oferta. Solo se listan
+                ofertas de personas distintas al solicitante;
+                primero aparecen las de la misma categoría.
+            </p>
+
+            <p id="mensajeAyuda" class="mensaje" role="status"></p>
+
+            <div class="modal-acciones">
+
+                <button type="button"
+                        class="btn-cancelar"
+                        id="btnCancelarAyuda">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-crear">
+                    Vincular ayuda
+                </button>
+
+            </div>
+
+        </form>
+    </dialog>
+
+    <!-- MODAL DETALLES -->
+    <dialog id="modalDetalles" class="modal">
+
+        <div class="modal-cabecera">
+            <div>
+                <p class="miga">DETALLES DEL REGISTRO</p>
+                <h2 id="detalleTitulo">Oferta</h2>
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarDetalle"
+                    aria-label="Cerrar">
+                ×
+            </button>
+        </div>
+
+        <div id="contenidoDetalles" class="detalles-contenido"></div>
+
+    </dialog>
+
+    <script src="/js/ofrecer-ayuda.js"></script>
+
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

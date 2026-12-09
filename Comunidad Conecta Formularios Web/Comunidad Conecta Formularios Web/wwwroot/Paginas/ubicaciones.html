@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+    <title>Ubicaciones | Comunidad Conecta</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modulos.css">
+    <link rel="stylesheet" href="/css/categorias.css">
+    <link rel="stylesheet" href="/css/catalogos.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio">
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a>
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+        <div class="lateral-inferior"><div class="ayuda-card"><strong>Puntos de la comunidad</strong><p>Las ubicaciones se reutilizan en actividades, donaciones, solicitudes y reportes.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div>
+    </aside>
+    <main class="zona-principal">
+        <header class="barra-superior"><div><p class="miga">COMUNIDAD / CATÁLOGOS</p><h1>Mantenimiento de ubicaciones</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+        <section class="contenido-inicio cat-contenido">
+            <div class="cat-intro">
+                <div>
+                    <span>CATÁLOGO DE UBICACIONES</span>
+                    <h2>Administra las ubicaciones</h2>
+                    <p>Registra direcciones de referencia por departamento. Se utilizan como lugar de actividades, punto de entrega de donaciones y ubicación de solicitudes, ofertas, mascotas y reportes. Una ubicación en uso no puede eliminarse.</p>
+                </div>
+                <button type="button" id="btnNuevaUbicacion" class="cat-btn-principal">+ Nueva ubicación</button>
+            </div>
+
+            <section class="cat-resumen">
+                <article><span>Ubicaciones</span><strong id="totalUbicaciones">0</strong></article>
+                <article><span>En uso</span><strong id="totalEnUso">0</strong></article>
+                <article><span>Con coordenadas</span><strong id="totalConCoordenadas">0</strong></article>
+            </section>
+
+            <section class="cat-panel">
+                <div class="cat-panel-cabecera">
+                    <div><h2>Catálogo</h2><p>Filtra por departamento, edita o elimina ubicaciones.</p></div>
+                    <div class="cat-filtros">
+                        <input id="buscarUbicacion" type="search" placeholder="Buscar dirección..." aria-label="Buscar dirección">
+                        <select id="filtroDepartamento" aria-label="Filtrar por departamento">
+                            <option value="">Todos los departamentos</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="mensajePagina" class="cat-mensaje" role="status" aria-live="polite"></p>
+                <div class="cat-tabla-wrap">
+                    <table class="cat-tabla">
+                        <thead><tr><th>Dirección</th><th>Departamento</th><th>Coordenadas</th><th>Uso</th><th>Acciones</th></tr></thead>
+                        <tbody id="tablaUbicaciones"><tr><td colspan="5" class="cat-vacio">Cargando ubicaciones...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="cat-pie"><span id="textoResultados">0 ubicaciones</span><span>Los cambios se guardan directamente en SQL Server.</span></div>
+            </section>
+
+            <footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer>
+        </section>
+    </main>
+
+    <dialog id="modalUbicacion" class="cat-modal cat-modal-medio" aria-labelledby="tituloModal">
+        <form id="formUbicacion">
+            <header class="cat-modal-cabecera">
+                <div>
+                    <p class="cat-modal-etiqueta">Gestión del catálogo</p>
+                    <h2 id="tituloModal">Nueva ubicación</h2>
+                </div>
+                <button type="button" id="btnCerrarModal" class="cat-modal-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </header>
+
+            <input type="hidden" id="ubicacionId">
+
+            <div class="cat-campo">
+                <label for="direccionUbicacion">Dirección o punto de referencia <span class="cat-requerido" aria-hidden="true">*</span></label>
+                <input id="direccionUbicacion" minlength="5" maxlength="150" required placeholder="Ej. Casa comunal, colonia Las Flores" autocomplete="off">
+            </div>
+
+            <div class="cat-campo">
+                <label for="departamentoUbicacion">Departamento <span class="cat-requerido" aria-hidden="true">*</span></label>
+                <select id="departamentoUbicacion" required>
+                    <option value="">Cargando departamentos...</option>
+                </select>
+            </div>
+
+            <fieldset class="cat-grupo" aria-describedby="ayudaCoordenadas">
+                <legend>Coordenadas <span class="cat-opcional">(opcional)</span></legend>
+                <div class="cat-coordenadas">
+                    <div class="cat-campo">
+                        <label for="latitudUbicacion">Latitud</label>
+                        <input id="latitudUbicacion" type="number" step="0.0000001" min="-90" max="90" inputmode="decimal" placeholder="13.6929403">
+                    </div>
+                    <div class="cat-campo">
+                        <label for="longitudUbicacion">Longitud</label>
+                        <input id="longitudUbicacion" type="number" step="0.0000001" min="-180" max="180" inputmode="decimal" placeholder="-89.2181911">
+                    </div>
+                </div>
+                <button type="button" id="btnUbicacionActual" class="cat-btn-secundario cat-btn-ubicacion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/></svg><span>Usar mi ubicación actual</span></button>
+                <p id="ayudaCoordenadas" class="cat-nota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-6.2 8-12.5a8 8 0 0 0-16 0C4 15.8 12 22 12 22Z"/><path d="M12 13V8.5"/><path d="M12 6h.01"/></svg><span>Indica latitud y longitud juntas o deja ambas vacías. La ubicación del navegador solo se usa si la autorizas.</span></p>
+            </fieldset>
+
+            <p id="mensajeModal" class="cat-mensaje" role="status" aria-live="polite"></p>
+
+            <footer class="cat-modal-acciones">
+                <button type="button" id="btnCancelar" class="cat-btn-secundario">Cancelar</button>
+                <button type="submit" id="btnGuardar" class="cat-btn-principal">Guardar ubicación</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <script src="/js/ubicaciones.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

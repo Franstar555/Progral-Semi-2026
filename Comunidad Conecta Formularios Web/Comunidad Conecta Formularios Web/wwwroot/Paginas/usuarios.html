@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios | Comunidad Conecta</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/usuarios.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+
+<body class="pagina-inicio pagina-modulo">
+
+    <!-- BARRA LATERAL ORIGINAL -->
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio.html" class="marca">
+            <span class="marca-icono">CC</span>
+            <span class="marca-texto">
+                <strong>Comunidad</strong>
+                <strong>Conecta<span class="punto">.</span></strong>
+            </span>
+        </a>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+
+        <div class="lateral-inferior">
+            <div class="ayuda-card">
+                <strong>¿Necesitas ayuda?</strong>
+                <p>Estamos aquí para apoyarte.</p>
+            </div>
+
+            <a href="/" class="enlace-menu enlace-salir" id="btnCerrarSesion">
+                <span>↪</span> Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="zona-principal">
+
+        <!-- ENCABEZADO CON EL DISEÑO ORIGINAL -->
+        <header class="barra-superior">
+            <div>
+                <p class="miga">COMUNIDAD / USUARIOS</p>
+                <h1>Gestión de usuarios</h1>
+            </div>
+
+            <a href="/paginas/perfil.html"
+               class="perfil enlace-perfil"
+               title="Ver mi perfil">
+
+                <div class="avatar">CC</div>
+
+                <div class="perfil-info">
+                    <strong>Mi cuenta</strong>
+                    <span>Ver mi perfil</span>
+                </div>
+
+            </a>
+        </header>
+
+        <section class="contenido-inicio">
+
+        <!-- PRESENTACIÓN DEL MÓDULO -->
+        <section class="modulo-intro">
+            <div>
+                <span class="etiqueta">COMUNIDAD CONECTA</span>
+                <h2>Personas que hacen crecer la comunidad</h2>
+                <p>
+                    Revisa los usuarios registrados, consulta sus datos
+                    y administra el estado de sus cuentas.
+                </p>
+            </div>
+
+            <button type="button" class="btn-principal" id="btnNuevoUsuario">
+                + Nuevo usuario
+            </button>
+        </section>
+
+        <!-- RESUMEN DE USUARIOS -->
+        <section class="resumen-donaciones">
+
+            <article class="resumen-card">
+                <span>Total de usuarios</span>
+                <strong id="totalUsuarios">0</strong>
+                <p>Personas registradas</p>
+            </article>
+
+            <article class="resumen-card">
+                <span>Ciudadanos</span>
+                <strong id="totalCiudadanos">0</strong>
+                <p>Cuentas ciudadanas</p>
+            </article>
+
+            <article class="resumen-card">
+                <span>Administradores</span>
+                <strong id="totalAdministradores">0</strong>
+                <p>Con acceso administrativo</p>
+            </article>
+
+        </section>
+
+        <!-- TABLA DE USUARIOS -->
+        <section class="tabla-contenedor">
+
+            <div class="tabla-encabezado">
+                <h2>Usuarios registrados</h2>
+                <p>Busca y administra los registros de ejemplo.</p>
+            </div>
+
+            <!-- BUSCADOR Y FILTROS -->
+            <div class="filtros-tabla">
+
+                <input type="search"
+                       id="buscarUsuario"
+                       placeholder="Buscar por nombre, correo o teléfono..."
+                       aria-label="Buscar usuarios">
+
+                <select id="filtroRol" aria-label="Filtrar por rol">
+                    <option value="">Todos los roles</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Ciudadano">Ciudadano</option>
+                </select>
+
+            </div>
+
+            <div class="tabla-scroll">
+                <table class="tabla-datos">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Correo electrónico</th>
+                            <th>Teléfono</th>
+                            <th>Rol</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tablaUsuarios">
+                        <!-- Los registros se generan desde usuarios.js -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="mensajeVacio" class="mensaje-vacio" hidden>
+                No se encontraron usuarios que coincidan con la búsqueda.
+            </div>
+
+            <div class="tabla-pie">
+                <span id="contadorUsuarios">Mostrando 0 usuarios</span>
+            </div>
+
+        </section>
+
+        <footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer>
+
+        </section>
+
+    </main>
+
+    <!-- MODAL: CREAR O EDITAR USUARIO -->
+    <dialog class="usuarios-modal" id="modalUsuario" aria-labelledby="tituloModalUsuario">
+        <div class="modal-contenido">
+
+            <div class="modal-encabezado">
+                <div>
+                    <h2 id="tituloModalUsuario">Nuevo usuario</h2>
+                    <p>Completa la información del usuario.</p>
+                </div>
+
+                <button type="button"
+                        class="modal-cerrar"
+                        id="cerrarModalUsuario"
+                        aria-label="Cerrar formulario">
+                    &times;
+                </button>
+            </div>
+
+            <form id="formularioUsuario">
+                <input type="hidden" id="idUsuario">
+
+                <div class="formulario-grid">
+
+                    <div class="campo">
+                        <label for="nombreUsuario">Nombres</label>
+                        <input type="text" id="nombreUsuario" maxlength="50"
+                               placeholder="Ej. Ana María" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="apellidoUsuario">Apellidos</label>
+                        <input type="text" id="apellidoUsuario" maxlength="50"
+                               placeholder="Ej. López Hernández" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="correoUsuario">Correo electrónico</label>
+                        <input type="email" id="correoUsuario" maxlength="100"
+                               placeholder="usuario@correo.com" required>
+                    </div>
+
+                    <div class="campo" id="campoContrasenaUsuario">
+                        <label for="contrasenaUsuario">Contraseña</label>
+
+                        <input type="password"
+                               id="contrasenaUsuario"
+                               minlength="8"
+                               maxlength="72"
+                               autocomplete="new-password"
+                               placeholder="Contraseña del usuario">
+
+                        <small>Obligatoria al crear una cuenta nueva.</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefonoUsuario">Teléfono</label>
+                        <input type="tel" id="telefonoUsuario" maxlength="15"
+                               placeholder="Ej. 7000-0000">
+                    </div>
+
+                    <div class="campo">
+                        <label for="departamentoUsuario">Departamento</label>
+                        <select id="departamentoUsuario">
+                            <option value="">Sin departamento</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="direccionUsuario">Dirección</label>
+                        <input type="text" id="direccionUsuario" maxlength="150"
+                               placeholder="Dirección del usuario">
+                    </div>
+
+                    <div class="campo">
+                        <label for="rolUsuario">Rol</label>
+                        <select id="rolUsuario" required>
+                            <option value="Ciudadano">Ciudadano</option>
+                            <option value="Administrador">Administrador</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="fotoUsuario">Fotografía registrada</label>
+                        <input type="text" id="fotoUsuario" maxlength="255"
+                               readonly
+                               placeholder="La persona usuaria carga su foto desde su perfil">
+                        <label class="campo-casilla" for="quitarFotoUsuario">
+                            <input type="checkbox" id="quitarFotoUsuario">
+                            Quitar la fotografía actual
+                        </label>
+                    </div>
+
+                    <div class="campo">
+                        <label for="biografiaUsuario">Biografía</label>
+                        <textarea id="biografiaUsuario" rows="3"
+                                  placeholder="Cuéntanos sobre el usuario"></textarea>
+                    </div>
+
+                </div> <!-- Aquí termina formulario-grid -->
+
+                <div class="modal-acciones">
+                    <button type="button"
+                            class="btn-secundario"
+                            id="cancelarUsuario">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn-principal">
+                        Guardar usuario
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </dialog>
+
+    <!-- MODAL: DETALLE DEL USUARIO -->
+    <dialog class="usuarios-modal usuarios-modal-detalle" id="modalDetalleUsuario" aria-labelledby="tituloDetalleUsuario" data-cerrar-fuera="true">
+        <div class="modal-contenido modal-detalle">
+
+            <div class="modal-encabezado">
+                <div>
+                    <h2 id="tituloDetalleUsuario">Detalle del usuario</h2>
+                    <p>Información del registro seleccionado.</p>
+                </div>
+
+                <button type="button"
+                        class="modal-cerrar"
+                        id="cerrarDetalleUsuario"
+                        aria-label="Cerrar detalle">
+                    &times;
+                </button>
+            </div>
+
+            <div id="contenidoDetalleUsuario">
+                <!-- Los detalles se generan desde usuarios.js -->
+            </div>
+
+            <div class="modal-acciones">
+                <button type="button"
+                        class="btn-secundario"
+                        id="cerrarDetalleBoton">
+                    Cerrar
+                </button>
+            </div>
+
+        </div>
+    </dialog>
+    <!-- Modal de avisos de usuarios -->
+    <dialog class="usuarios-modal usuarios-modal-detalle"
+            id="modalAvisoUsuario"
+            aria-labelledby="tituloAvisoUsuario">
+
+        <div class="modal-contenido modal-aviso-contenido">
+
+            <div class="modal-cabecera">
+                <div>
+                    <h2 id="tituloAvisoUsuario">Aviso</h2>
+                    <p>Información de la operación.</p>
+                </div>
+
+                <button type="button"
+                        id="btnCerrarAvisoUsuario"
+                        class="modal-cerrar"
+                        aria-label="Cerrar"
+                        data-cerrar-modal>
+                    ×
+                </button>
+            </div>
+
+            <p id="mensajeAvisoUsuario"></p>
+
+            <div class="modal-acciones">
+                <button type="button"
+                        class="btn-principal"
+                        id="btnAceptarAvisoUsuario"
+                        data-cerrar-modal>
+                    Aceptar
+                </button>
+            </div>
+
+        </div>
+    </dialog>
+    <script src="/js/usuarios.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

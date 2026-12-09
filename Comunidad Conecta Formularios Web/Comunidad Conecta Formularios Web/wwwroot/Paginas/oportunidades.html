@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+    <title>Oportunidades para ayudar | Comunidad Conecta</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/inicio-ciudadano.css">
+    <link rel="stylesheet" href="/css/oportunidades.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio pagina-ciudadano">
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio-ciudadano.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a>
+        <p class="menu-titulo">MI ESPACIO</p>
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio-ciudadano.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <a href="/paginas/oportunidades.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">✦</span> Para mí</a>
+            <a href="/paginas/solicitar-ayuda.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitar ayuda</a>
+            <a href="/paginas/ofrecer-ayuda-ciudadano.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofrecer ayuda</a>
+            <a href="/paginas/donaciones-ciudadano.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes-ciudadano.html" class="enlace-menu"><span aria-hidden="true">⚑</span> Reportar problema</a>
+            <a href="/paginas/mascotas-ciudadano.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <a href="/paginas/actividades-ciudadano.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+        <div class="lateral-inferior"><div class="ayuda-card"><strong>Tu comunidad cuenta</strong><p>Conecta tus habilidades con necesidades reales.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div>
+    </aside>
+    <main class="zona-principal">
+        <header class="barra-superior"><div><p class="miga">COMUNIDAD / RECOMENDACIONES</p><h1>Oportunidades para ayudar</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+        <section class="contenido-inicio op-contenido">
+            <section class="op-banner"><div><span class="op-etiqueta">CONEXIONES CON PROPÓSITO</span><h2>Tu experiencia puede hacer la diferencia.</h2><p>Comparamos las habilidades y el departamento de tu perfil con las solicitudes abiertas para mostrarte oportunidades relevantes.</p><div class="op-perfil" id="resumenPerfil">Cargando tus habilidades...</div></div><div class="op-banner-icono" aria-hidden="true">✦</div></section>
+            <section id="reglasRecomendacion" class="op-reglas" aria-label="Reglas de recomendación" hidden></section>
+            <div class="op-cabecera-lista"><div><h2>Recomendaciones para ti</h2><p id="textoResultados">Buscando solicitudes compatibles...</p></div><button id="btnActualizar" type="button" class="op-btn">Actualizar recomendaciones</button></div>
+            <div id="listaOportunidades" class="op-lista" aria-live="polite"><div class="op-cargando">Analizando solicitudes abiertas...</div></div>
+            <section class="op-ayuda"><div><h3>¿No aparecen coincidencias?</h3><p>Completa tus habilidades y departamento en tu perfil para recibir recomendaciones más precisas.</p></div><a href="/paginas/perfil.html" class="op-btn-secundario">Actualizar mi perfil</a></section>
+            <footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer>
+        </section>
+    </main>
+    <script src="/js/oportunidades.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

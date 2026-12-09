@@ -1,0 +1,730 @@
+/* =========================================================
+   COMUNIDAD CONECTA | MASCOTAS - VISTA CIUDADANA
+   Estilos aislados: no afectan al panel administrativo ni
+   al resto de los módulos ciudadanos.
+========================================================= */
+
+body.pagina-ciudadano-mascotas .cm-contenido {
+    width: 100%;
+    max-width: 1580px;
+    padding: 30px clamp(18px, 2.3vw, 38px) 34px;
+}
+
+/* Presentación */
+body.pagina-ciudadano-mascotas .cm-intro {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    padding: clamp(25px, 3vw, 38px);
+    border: 1px solid rgba(181, 211, 242, .18);
+    border-radius: 19px;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(156, 198, 238, .22), transparent 26%),
+        linear-gradient(118deg, #183456 0%, #28547c 58%, #376f91 100%);
+    box-shadow: 0 13px 30px rgba(18, 44, 73, .16);
+}
+
+body.pagina-ciudadano-mascotas .cm-intro::after {
+    content: "🐾";
+    position: absolute;
+    right: 7%;
+    bottom: -35px;
+    color: rgba(255, 255, 255, .10);
+    font-size: clamp(110px, 13vw, 180px);
+    line-height: 1;
+    transform: rotate(-16deg);
+    pointer-events: none;
+}
+
+body.pagina-ciudadano-mascotas .cm-intro > div,
+body.pagina-ciudadano-mascotas .cm-intro > button {
+    position: relative;
+    z-index: 1;
+}
+
+body.pagina-ciudadano-mascotas .cm-intro h2 {
+    max-width: 650px;
+    margin: 11px 0 9px;
+    color: #fff;
+    font-size: clamp(22px, 2.2vw, 29px);
+    letter-spacing: -.45px;
+}
+
+body.pagina-ciudadano-mascotas .cm-intro p {
+    max-width: 650px;
+    color: #dce9f6;
+    line-height: 1.8;
+}
+
+body.pagina-ciudadano-mascotas .cm-btn:not(.cm-btn-sec):not(.cm-btn-danger) {
+    background: #f5f9ff;
+    color: #214e78;
+    box-shadow: 0 5px 14px rgba(8, 28, 49, .16);
+}
+
+body.pagina-ciudadano-mascotas .cm-btn:not(.cm-btn-sec):not(.cm-btn-danger):hover {
+    background: #fff;
+    filter: none;
+    transform: translateY(-1px);
+}
+
+/* Resumen */
+body.pagina-ciudadano-mascotas .cm-resumen {
+    gap: 16px;
+    margin: 21px 0 24px;
+}
+
+body.pagina-ciudadano-mascotas .cm-resumen article {
+    position: relative;
+    overflow: hidden;
+    min-height: 102px;
+    padding: 20px 22px;
+    border: 1px solid #e3eaf3;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 5px 17px rgba(23, 45, 80, .045);
+}
+
+body.pagina-ciudadano-mascotas .cm-resumen article::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #6e9bc9;
+}
+
+body.pagina-ciudadano-mascotas .cm-resumen article:nth-child(2)::after {
+    background: #d49b55;
+}
+
+body.pagina-ciudadano-mascotas .cm-resumen article:nth-child(3)::after {
+    background: #5aab83;
+}
+
+body.pagina-ciudadano-mascotas .cm-resumen span {
+    color: #718198;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+body.pagina-ciudadano-mascotas .cm-resumen strong {
+    margin-top: 9px;
+    color: #1d3554;
+    font-size: 29px;
+    letter-spacing: -.7px;
+}
+
+/* Panel y filtros */
+body.pagina-ciudadano-mascotas .cm-panel {
+    margin-top: 0;
+    padding: clamp(17px, 2vw, 25px);
+    border: 1px solid #e1e9f2;
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: 0 7px 24px rgba(23, 45, 80, .045);
+}
+
+body.pagina-ciudadano-mascotas .cm-panel-cabecera {
+    align-items: flex-end;
+    margin-bottom: 23px;
+}
+
+body.pagina-ciudadano-mascotas .cm-panel-cabecera h2 {
+    color: #203955;
+    font-size: 19px;
+    letter-spacing: -.25px;
+}
+
+body.pagina-ciudadano-mascotas .cm-panel-cabecera p {
+    max-width: 560px;
+    line-height: 1.65;
+}
+
+body.pagina-ciudadano-mascotas .cm-filtros {
+    display: grid;
+    grid-template-columns: minmax(210px, 1.5fr) minmax(160px, .8fr);
+    width: min(100%, 560px);
+    gap: 10px;
+}
+
+body.pagina-ciudadano-mascotas .cm-filtros input,
+body.pagina-ciudadano-mascotas .cm-filtros select {
+    min-width: 0;
+    min-height: 43px;
+    border-color: #dce5ef;
+    border-radius: 10px;
+    background: #fbfcfe;
+    color: #334963;
+    font-size: 12px;
+}
+
+body.pagina-ciudadano-mascotas .cm-filtros input:focus,
+body.pagina-ciudadano-mascotas .cm-filtros select:focus {
+    border-color: #6e9bc9;
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(75, 127, 181, .12);
+}
+
+/* Galería de tarjetas */
+body.pagina-ciudadano-mascotas .cm-lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 19px;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid #e1e9f2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(23, 45, 80, .035);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-card:hover {
+    transform: translateY(-3px);
+    border-color: #c5d7e9;
+    box-shadow: 0 12px 24px rgba(23, 45, 80, .09);
+}
+
+/* Imagen/fallback con la misma proporción para todas las tarjetas */
+body.pagina-ciudadano-mascotas .cm-mascota-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    background: #eaf1f8;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-imagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .35s ease;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-card:hover .cm-mascota-imagen {
+    transform: scale(1.035);
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-imagen[hidden],
+body.pagina-ciudadano-mascotas .cm-mascota-placeholder[hidden] {
+    display: none !important;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background:
+        radial-gradient(circle at 50% 28%, rgba(255,255,255,.95), transparent 42%),
+        linear-gradient(145deg, #e8f0f8, #dce8f4);
+    color: #5f83a8;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-placeholder span {
+    font-size: 42px;
+    line-height: 1;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-placeholder small {
+    color: #7189a3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .25px;
+}
+
+/* Información */
+body.pagina-ciudadano-mascotas .cm-mascota-cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 17px 18px 18px;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-identidad {
+    min-width: 0;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-identidad h3 {
+    margin: 0;
+    color: #203955;
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-tipo {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 6px;
+    color: #74859a;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-estado {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 9px;
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 9px;
+    font-weight: 750;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-estado[data-estado="Perdida"] {
+    color: #a44848;
+    border-color: #f0d5d5;
+    background: #fff1f1;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-estado[data-estado="Encontrada"] {
+    color: #28724e;
+    border-color: #cde9d9;
+    background: #eaf8f0;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-estado[data-estado="En adopción"] {
+    color: #93631f;
+    border-color: #f0dfbf;
+    background: #fff7e9;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 14px 0 0;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-dato {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #f3f6fa;
+    color: #60748d;
+    font-size: 10px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-descripcion {
+    margin: 13px 0 0;
+    color: #64758b;
+    font-size: 11px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-propietario {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: 13px;
+    color: #258052;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 15px;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones button {
+    min-height: 35px;
+    padding: 7px 12px;
+    border: 1px solid #dce5ef;
+    border-radius: 8px;
+    background: #f7f9fc;
+    color: #34516f;
+    font-size: 10px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .18s ease, border-color .18s ease;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones button:hover {
+    border-color: #bfd1e5;
+    background: #edf4fb;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones button.danger {
+    margin-left: auto;
+    border-color: #f0d7d9;
+    background: #fff7f7;
+    color: #a13d47;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones button.danger:hover {
+    background: #ffeded;
+}
+
+/* Aviso de seguridad */
+body.pagina-ciudadano-mascotas .cm-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 20px;
+    padding: 17px 20px;
+    border-radius: 12px;
+    line-height: 1.7;
+}
+
+/* Vacío / carga */
+body.pagina-ciudadano-mascotas .cm-vacio,
+body.pagina-ciudadano-mascotas .cm-cargando {
+    padding: 48px 20px;
+    border: 1px dashed #d6e1ec;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+/* Accesibilidad */
+body.pagina-ciudadano-mascotas .cm-btn:focus-visible,
+body.pagina-ciudadano-mascotas .cm-mascota-acciones button:focus-visible {
+    outline: 3px solid rgba(68, 126, 184, .30);
+    outline-offset: 2px;
+}
+
+/* Modo oscuro */
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-resumen article,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-panel,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-card {
+    border-color: #344c69;
+    background: #1b2d43;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-resumen strong,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-panel-cabecera h2,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-identidad h3 {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-resumen span,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-panel-cabecera p,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-tipo,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-descripcion {
+    color: #b5c3d4;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-media {
+    background: #17283d;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-placeholder {
+    background:
+        radial-gradient(circle at 50% 28%, rgba(73, 103, 137, .28), transparent 42%),
+        linear-gradient(145deg, #263e5b, #1b3049);
+    color: #b7d0ec;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-placeholder small {
+    color: #b3c6dc;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-dato {
+    background: #263d59;
+    color: #c1d0e1;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-estado[data-estado="Perdida"] {
+    border-color: #74474d;
+    background: #432f3a;
+    color: #f0b9bd;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-estado[data-estado="Encontrada"] {
+    border-color: #35684f;
+    background: #203f34;
+    color: #a9dfbf;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-estado[data-estado="En adopción"] {
+    border-color: #725b38;
+    background: #453b2b;
+    color: #f0d29c;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-acciones button {
+    border-color: #405775;
+    background: #263d59;
+    color: #d5e4f7;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-acciones button:hover {
+    background: #355477;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-acciones button.danger {
+    border-color: #70434a;
+    background: #402d35;
+    color: #f0b9bd;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-vacio,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-cargando {
+    border-color: #405775;
+    background: #17283d;
+    color: #b5c3d4;
+}
+
+/* Tablet y móvil */
+@media (max-width: 1180px) {
+    body.pagina-ciudadano-mascotas .cm-lista {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    body.pagina-ciudadano-mascotas .cm-contenido {
+        padding: 19px 16px 26px;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-intro {
+        gap: 18px;
+        padding: 23px 21px;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-intro::after {
+        right: -12px;
+        bottom: -25px;
+        font-size: 115px;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-panel {
+        padding: 16px;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-panel-cabecera {
+        align-items: stretch;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-lista {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 430px) {
+    body.pagina-ciudadano-mascotas .cm-mascota-media {
+        height: 185px;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-mascota-cuerpo {
+        padding: 15px;
+    }
+
+    body.pagina-ciudadano-mascotas .cm-mascota-cabecera {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================================
+   DESCRIPCIÓN CORTA Y VISTA COMPLETA DE LA MASCOTA
+========================================================= */
+
+body.pagina-ciudadano-mascotas .cm-mascota-descripcion {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    max-height: calc(1.75em * 3);
+    overflow: hidden;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones {
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones .cm-btn-vermas {
+    border-color: #c7d9ee;
+    background: #edf5ff;
+    color: #245b91;
+}
+
+body.pagina-ciudadano-mascotas .cm-mascota-acciones .cm-btn-vermas:hover {
+    border-color: #9ebfe1;
+    background: #e0edfb;
+}
+
+/* Diálogo de detalles completos: marco y cabecera en interfaz.css */
+
+body.pagina-ciudadano-mascotas .cm-detalles-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: clamp(190px, 34vw, 330px);
+    overflow: hidden;
+    border-radius: 13px;
+    background: #eaf1f8;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalles-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #17283d;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalles-media img[hidden],
+body.pagina-ciudadano-mascotas .cm-detalle-placeholder[hidden] {
+    display: none !important;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalle-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #edf4fc, #dfeaf6);
+    color: #527ca8;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalle-placeholder span {
+    font-size: 48px;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalle-placeholder small {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalles-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalle-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 13px;
+    border: 1px solid #e4ebf3;
+    border-radius: 10px;
+    background: #f8fafd;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalle-dato span {
+    color: #788ba2;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalle-dato strong {
+    color: #344e6a;
+    font-size: 12px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalles-descripcion {
+    margin-top: 16px;
+    padding: 15px;
+    border: 1px solid #e4ebf3;
+    border-radius: 11px;
+    background: #fff;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalles-descripcion h3 {
+    margin: 0 0 8px;
+    color: #203955;
+    font-size: 13px;
+}
+
+body.pagina-ciudadano-mascotas .cm-detalles-descripcion p {
+    margin: 0;
+    color: #61758d;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-acciones .cm-btn-vermas {
+    border-color: #47688d;
+    background: #294866;
+    color: #d7e9fb;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-mascota-acciones .cm-btn-vermas:hover {
+    background: #355b80;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalles-descripcion h3 {
+    color: #e5edf7;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalle-placeholder {
+    background: linear-gradient(145deg, #263e5b, #1b3049);
+    color: #b7d0ec;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalle-dato,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalles-descripcion {
+    border-color: #3a526f;
+    background: #17283d;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalle-dato span {
+    color: #a8bad0;
+}
+
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalle-dato strong,
+html[data-theme="dark"] body.pagina-ciudadano-mascotas .cm-detalles-descripcion p {
+    color: #d1deed;
+}
+
+@media (max-width: 520px) {
+    body.pagina-ciudadano-mascotas .cm-detalles-datos {
+        grid-template-columns: 1fr;
+    }
+}

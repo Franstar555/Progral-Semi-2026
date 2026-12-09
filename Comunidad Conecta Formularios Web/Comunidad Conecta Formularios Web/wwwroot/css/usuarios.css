@@ -1,0 +1,516 @@
+﻿/* =========================================
+   COMUNIDAD CONECTA
+   CSS exclusivo para usuarios.html
+   La barra lateral conserva los estilos de inicio.css.
+   ========================================= */
+
+/* Base de la página */
+.pagina-modulo {
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #26364b;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+    .pagina-modulo *,
+    .pagina-modulo *::before,
+    .pagina-modulo *::after {
+        box-sizing: border-box;
+    }
+
+    .pagina-modulo button,
+    .pagina-modulo input,
+    .pagina-modulo select {
+        font: inherit;
+    }
+
+    .pagina-modulo button {
+        cursor: pointer;
+    }
+
+    /* Contenido principal: la barra lateral y el encabezado se definen en
+       inicio.css e interfaz.css, igual que en el resto del panel */
+
+    /* Presentación del módulo */
+    .pagina-modulo .modulo-intro {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        width: 100%;
+        margin-bottom: 24px;
+    }
+
+        .pagina-modulo .modulo-intro > div {
+            min-width: 0;
+        }
+
+    .pagina-modulo .etiqueta {
+        display: block;
+        margin-bottom: 6px;
+        padding: 0;
+        border: 0;
+        color: #2868a5;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.3px;
+    }
+
+    .pagina-modulo .modulo-intro h2 {
+        color: #172d50;
+        font-size: 21px;
+        line-height: 1.4;
+    }
+
+    .pagina-modulo .modulo-intro p {
+        max-width: 600px;
+        margin-top: 9px;
+        color: #78869a;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    /* Botones */
+    .pagina-modulo .btn-principal,
+    .pagina-modulo .btn-secundario {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 43px;
+        padding: 0 18px;
+        border: 1px solid transparent;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: background .2s, transform .2s;
+    }
+
+    .pagina-modulo .btn-principal {
+        flex: 0 0 auto;
+        width: auto;
+        white-space: nowrap;
+        background: #2868a5;
+        color: #fff;
+    }
+
+        .pagina-modulo .btn-principal:hover {
+            background: #1e558a;
+            transform: translateY(-1px);
+        }
+
+    .pagina-modulo .btn-secundario {
+        border-color: #dce4ef;
+        background: #fff;
+        color: #40516a;
+    }
+
+        .pagina-modulo .btn-secundario:hover {
+            background: #f2f5fa;
+        }
+
+    /* Tarjetas de resumen */
+    .pagina-modulo .resumen-donaciones {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        width: 100%;
+        margin-bottom: 26px;
+    }
+
+    .pagina-modulo .resumen-card {
+        min-width: 0;
+        padding: 21px;
+        border: 1px solid #e4eaf3;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 4px 15px rgb(23 45 80 / 3%);
+    }
+
+        .pagina-modulo .resumen-card > span {
+            display: block;
+            color: #78869a;
+            font-size: 12px;
+        }
+
+        .pagina-modulo .resumen-card > strong {
+            display: block;
+            margin-top: 12px;
+            color: #172d50;
+            font-size: 30px;
+            line-height: 1.2;
+        }
+
+        .pagina-modulo .resumen-card > p {
+            margin-top: 9px;
+            color: #8491a3;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    /* Tabla de usuarios */
+    .pagina-modulo .tabla-contenedor {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid #e4eaf3;
+        border-radius: 15px;
+        background: #fff;
+        box-shadow: 0 4px 18px rgb(23 45 80 / 3%);
+    }
+
+    .pagina-modulo .tabla-encabezado {
+        padding: 23px 24px 17px;
+    }
+
+        .pagina-modulo .tabla-encabezado h2 {
+            color: #172d50;
+            font-size: 17px;
+        }
+
+        .pagina-modulo .tabla-encabezado p {
+            margin-top: 7px;
+            color: #78869a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+    .pagina-modulo .filtros-tabla {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 0 24px 20px;
+    }
+
+        .pagina-modulo .filtros-tabla input,
+        .pagina-modulo .filtros-tabla select {
+            min-width: 0;
+            min-height: 42px;
+            padding: 0 13px;
+            border: 1px solid #dce4ef;
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+            color: #26364b;
+            font-size: 12px;
+        }
+
+        .pagina-modulo .filtros-tabla input {
+            flex: 1 1 auto;
+            width: auto;
+        }
+
+        .pagina-modulo .filtros-tabla select {
+            flex: 0 0 175px;
+            width: 175px;
+        }
+
+            .pagina-modulo .filtros-tabla input:focus,
+            .pagina-modulo .filtros-tabla select:focus {
+                border-color: #2868a5;
+                box-shadow: 0 0 0 3px rgb(40 104 165 / 10%);
+            }
+
+    .pagina-modulo .tabla-scroll {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+    }
+
+    .pagina-modulo .tabla-datos {
+        width: 100%;
+        min-width: 760px;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .pagina-modulo .tabla-datos thead {
+            background: #f6f8fc;
+        }
+
+        .pagina-modulo .tabla-datos th {
+            padding: 14px 17px;
+            color: #78869a;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .4px;
+            white-space: nowrap;
+        }
+
+        .pagina-modulo .tabla-datos td {
+            padding: 15px 17px;
+            border-top: 1px solid #edf0f5;
+            color: #4a5a70;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .pagina-modulo .tabla-datos tbody tr:hover {
+            background: #fafbfd;
+        }
+
+    .pagina-modulo .usuario-tabla {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #26364b;
+    }
+
+    .pagina-modulo .avatar-pequeno {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        border-radius: 50%;
+        background: #e2ecfa;
+        color: #2868a5;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .pagina-modulo .etiqueta-rol,
+    .pagina-modulo .estado {
+        display: inline-block;
+        padding: 6px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .pagina-modulo .etiqueta-rol {
+        background: #edf3fb;
+        color: #315f94;
+    }
+
+    .pagina-modulo .estado-activo {
+        background: #e5f6ec;
+        color: #247648;
+    }
+
+    .pagina-modulo .estado-inactivo {
+        background: #fff0e9;
+        color: #b65c32;
+    }
+
+    .pagina-modulo .acciones-tabla {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .pagina-modulo .accion-btn {
+        padding: 7px 9px;
+        border: 1px solid #dce4ef;
+        border-radius: 7px;
+        background: #fff;
+        color: #2868a5;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+        .pagina-modulo .accion-btn:hover {
+            background: #edf4fc;
+        }
+
+    .pagina-modulo .accion-eliminar {
+        border-color: #f1dada;
+        color: #bd4545;
+    }
+
+        .pagina-modulo .accion-eliminar:hover {
+            background: #fff0f0;
+        }
+
+    .pagina-modulo .mensaje-vacio {
+        padding: 30px 20px;
+        color: #78869a;
+        font-size: 13px;
+        text-align: center;
+    }
+
+        .pagina-modulo .mensaje-vacio[hidden] {
+            display: none;
+        }
+
+    .pagina-modulo .tabla-pie {
+        padding: 15px 24px;
+        border-top: 1px solid #edf0f5;
+        color: #78869a;
+        font-size: 11px;
+    }
+
+    /* Modales: el marco, la posición, la cabecera y los campos
+       provienen del sistema global de modales (interfaz.css). */
+
+    /* Formulario de crear y editar */
+    .pagina-modulo .formulario-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .pagina-modulo .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+        margin-bottom: 3px;
+    }
+
+        .pagina-modulo .campo label {
+            color: #40516a;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+    /* Detalle del usuario */
+    .pagina-modulo .detalle-usuario {
+        padding: 5px 0;
+    }
+
+    .pagina-modulo .avatar-detalle {
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 13px;
+        border-radius: 50%;
+        background: #e2ecfa;
+        color: #2868a5;
+        font-size: 22px;
+        font-weight: 800;
+    }
+
+    .pagina-modulo .detalle-usuario h3 {
+        margin-bottom: 23px;
+        color: #172d50;
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .pagina-modulo .detalle-fila {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px 0;
+        border-top: 1px solid #edf0f5;
+        font-size: 12px;
+    }
+
+        .pagina-modulo .detalle-fila strong {
+            color: #78869a;
+        }
+
+        .pagina-modulo .detalle-fila span {
+            color: #26364b;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+/* Adaptación para pantallas medianas */
+@media (max-width: 1150px) {
+    .pagina-modulo .resumen-donaciones {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Adaptación para móviles: no se modifica la barra lateral */
+@media (max-width: 760px) {
+    .pagina-modulo .modulo-intro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .pagina-modulo .modulo-intro .btn-principal {
+            width: 100%;
+        }
+
+    .pagina-modulo .resumen-donaciones {
+        gap: 11px;
+    }
+
+    .pagina-modulo .resumen-card {
+        padding: 16px;
+    }
+
+        .pagina-modulo .resumen-card > strong {
+            font-size: 25px;
+        }
+
+    .pagina-modulo .filtros-tabla {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 0 16px 18px;
+    }
+
+        .pagina-modulo .filtros-tabla input,
+        .pagina-modulo .filtros-tabla select {
+            width: 100%;
+            flex: 1 1 auto;
+        }
+
+    .pagina-modulo .tabla-encabezado {
+        padding: 20px 16px;
+    }
+
+    .pagina-modulo .formulario-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 420px) {
+    .pagina-modulo .resumen-donaciones {
+        grid-template-columns: 1fr;
+    }
+}
+/* Efecto hover para estadísticas de usuarios */
+.pagina-modulo .resumen-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+    .pagina-modulo .resumen-card:hover {
+        transform: translateY(-4px);
+        border-color: #7da5d1;
+        box-shadow: 0 10px 24px rgba(23, 45, 80, 0.12);
+    }
+
+html[data-theme="dark"] .pagina-modulo .resumen-card:hover {
+    background: #1d3049;
+    border-color: #58779d;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Fotografía de solo lectura y casilla para quitarla */
+.campo input[readonly] {
+    background: #f4f6fa;
+    color: #64748b;
+    cursor: default;
+}
+
+.campo .campo-casilla {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+    .campo .campo-casilla input {
+        width: auto;
+        height: auto;
+        margin: 0;
+    }
+
+.campo select {
+    width: 100%;
+}
+
+html[data-theme="dark"] .campo input[readonly] {
+    background: #1b2a40;
+    color: #9fb0c5;
+}

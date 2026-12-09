@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+    <title>Habilidades | Comunidad Conecta</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modulos.css">
+    <link rel="stylesheet" href="/css/categorias.css">
+    <link rel="stylesheet" href="/css/catalogos.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio">
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a>
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+        <div class="lateral-inferior"><div class="ayuda-card"><strong>Talento comunitario</strong><p>Las habilidades permiten recomendar solicitudes afines a cada persona.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div>
+    </aside>
+    <main class="zona-principal">
+        <header class="barra-superior"><div><p class="miga">COMUNIDAD / CATÁLOGOS</p><h1>Mantenimiento de habilidades</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+        <section class="contenido-inicio cat-contenido">
+            <div class="cat-intro">
+                <div>
+                    <span>CATÁLOGO DE HABILIDADES</span>
+                    <h2>Administra las habilidades</h2>
+                    <p>Los ciudadanos eligen estas habilidades en su perfil y el módulo «Para mí» las compara con las solicitudes abiertas. No se puede eliminar una habilidad mientras algún perfil la tenga registrada.</p>
+                </div>
+                <button type="button" id="btnNuevaHabilidad" class="cat-btn-principal">+ Nueva habilidad</button>
+            </div>
+
+            <section class="cat-resumen">
+                <article><span>Habilidades</span><strong id="totalHabilidades">0</strong></article>
+                <article><span>En uso por algún perfil</span><strong id="totalEnUso">0</strong></article>
+                <article><span>Sin usar</span><strong id="totalSinUso">0</strong></article>
+            </section>
+
+            <section class="cat-panel">
+                <div class="cat-panel-cabecera">
+                    <div><h2>Catálogo</h2><p>Busca, edita o elimina habilidades y consulta quién las tiene.</p></div>
+                    <div class="cat-filtros">
+                        <input id="buscarHabilidad" type="search" placeholder="Buscar habilidad..." aria-label="Buscar habilidad">
+                        <select id="filtroUso" aria-label="Filtrar por uso">
+                            <option value="">Todas</option>
+                            <option value="en-uso">En uso</option>
+                            <option value="sin-uso">Sin usar</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="mensajePagina" class="cat-mensaje" role="status" aria-live="polite"></p>
+                <div class="cat-tabla-wrap">
+                    <table class="cat-tabla">
+                        <thead><tr><th>Habilidad</th><th>Perfiles que la registran</th><th>Acciones</th></tr></thead>
+                        <tbody id="tablaHabilidades"><tr><td colspan="3" class="cat-vacio">Cargando habilidades...</td></tr></tbody>
+                    </table>
+                </div>
+                <div class="cat-pie"><span id="textoResultados">0 habilidades</span><span>Los cambios se guardan directamente en SQL Server.</span></div>
+            </section>
+
+            <footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer>
+        </section>
+    </main>
+
+    <dialog id="modalHabilidad" class="cat-modal cat-modal-estrecho" aria-labelledby="tituloModal">
+        <form id="formHabilidad">
+            <header class="cat-modal-cabecera">
+                <div>
+                    <p class="cat-modal-etiqueta">Gestión del catálogo</p>
+                    <h2 id="tituloModal">Nueva habilidad</h2>
+                </div>
+                <button type="button" id="btnCerrarModal" class="cat-modal-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </header>
+
+            <input type="hidden" id="habilidadId">
+
+            <div class="cat-campo">
+                <label for="nombreHabilidad">Nombre de la habilidad <span class="cat-requerido" aria-hidden="true">*</span></label>
+                <input id="nombreHabilidad" minlength="3" maxlength="50" required placeholder="Ej. Primeros auxilios" autocomplete="off" aria-describedby="ayudaNombreHabilidad mensajeModal">
+                <div class="cat-campo-ayuda"><span id="ayudaNombreHabilidad" class="cat-ayuda">Entre 3 y 50 caracteres. No se admiten nombres repetidos.</span><span class="cc-contador" data-contador-de="nombreHabilidad" aria-hidden="true">0/50</span></div>
+            </div>
+
+            <p id="mensajeModal" class="cat-mensaje" role="status" aria-live="polite"></p>
+
+            <footer class="cat-modal-acciones">
+                <button type="button" id="btnCancelar" class="cat-btn-secundario">Cancelar</button>
+                <button type="submit" id="btnGuardar" class="cat-btn-principal">Guardar habilidad</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="modalUsuarios" class="cat-modal cat-modal-ancho" aria-labelledby="tituloUsuarios">
+        <div class="cat-modal-contenido">
+            <header class="cat-modal-cabecera">
+                <div>
+                    <p class="cat-modal-etiqueta">Perfiles con esta habilidad</p>
+                    <h2 id="tituloUsuarios">Habilidad</h2>
+                </div>
+                <button type="button" id="btnCerrarUsuarios" class="cat-modal-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </header>
+            <div class="cat-tabla-wrap">
+                <table class="cat-tabla">
+                    <thead><tr><th>Persona</th><th>Departamento</th><th>Rol</th></tr></thead>
+                    <tbody id="tablaUsuariosHabilidad"></tbody>
+                </table>
+            </div>
+            <footer class="cat-modal-acciones">
+                <button type="button" class="cat-btn-secundario" data-cerrar-modal>Cerrar</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <script src="/js/habilidades.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

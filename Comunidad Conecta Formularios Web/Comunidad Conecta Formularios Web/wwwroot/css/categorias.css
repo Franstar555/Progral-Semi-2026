@@ -1,0 +1,331 @@
+/* =========================================
+   CATÁLOGOS: CATEGORÍAS, HABILIDADES Y UBICACIONES
+   Estructura de las páginas y de sus formularios.
+   Botones, tablas, insignias, mensajes y el marco de
+   los modales provienen de interfaz.css.
+========================================= */
+
+.cat-contenido {
+    padding-bottom: 36px;
+}
+
+.cat-intro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 4px 0 24px;
+}
+
+    .cat-intro > div {
+        min-width: 0;
+    }
+
+    .cat-intro > div > span {
+        display: block;
+    }
+
+    .cat-intro h2 {
+        margin: 6px 0;
+    }
+
+    .cat-intro p {
+        max-width: 780px;
+        margin: 0;
+    }
+
+    .cat-intro .cat-btn-principal {
+        flex: 0 0 auto;
+    }
+
+.cat-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+    .cat-resumen span,
+    .cat-resumen strong {
+        display: block;
+    }
+
+.cat-panel {
+    padding: 20px;
+}
+
+.cat-panel-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+    .cat-panel-cabecera h2 {
+        margin: 0;
+    }
+
+    .cat-panel-cabecera p {
+        margin: 4px 0 0;
+    }
+
+.cat-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .cat-filtros input {
+        width: 260px;
+    }
+
+    .cat-filtros select {
+        width: 210px;
+    }
+
+.cat-panel > .cat-mensaje:not(:empty) {
+    margin-bottom: 16px;
+}
+
+.cat-tabla-wrap {
+    margin: 0 -20px;
+    overflow-x: auto;
+    border-top: 1px solid var(--cc-borde);
+}
+
+.cat-tabla {
+    width: 100%;
+    min-width: 650px;
+}
+
+    .cat-tabla :is(th, td):first-child {
+        padding-left: 20px;
+    }
+
+    .cat-tabla :is(th, td):last-child {
+        padding-right: 20px;
+    }
+
+    .cat-tabla td:first-child {
+        min-width: 150px;
+    }
+
+.cat-acciones {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+
+.cat-vacio {
+    padding: 36px 16px !important;
+    text-align: center;
+}
+
+.cat-pie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* =========================================
+   FORMULARIOS DE LOS CATÁLOGOS
+========================================= */
+
+.cat-modal > form,
+.cat-modal-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cat-modal .cat-modal-cabecera {
+    margin-bottom: 2px;
+}
+
+.cat-modal .cat-modal-acciones {
+    margin-top: 6px;
+}
+
+.cat-campo {
+    display: grid;
+    gap: 7px;
+    min-width: 0;
+}
+
+    .cat-campo > label,
+    .cat-grupo > legend {
+        color: var(--cc-texto);
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+.cat-requerido {
+    margin-left: 2px;
+    color: var(--cc-peligro);
+}
+
+.cat-opcional {
+    color: var(--cc-texto-tenue);
+    font-weight: 400;
+}
+
+.cat-campo-ayuda {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--cc-texto-tenue);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+    .cat-campo-ayuda .cc-contador {
+        margin-left: auto;
+    }
+
+/* Interruptor de estado */
+
+.cat-check {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid var(--cc-borde);
+    border-radius: var(--cc-radio-md);
+    background: var(--cc-superficie-suave);
+    cursor: pointer;
+    transition: border-color var(--cc-transicion), background-color var(--cc-transicion);
+}
+
+    .cat-check:hover {
+        border-color: var(--cc-borde-control);
+    }
+
+    .cat-check:has(input:focus-visible) {
+        border-color: var(--cc-foco-color);
+        box-shadow: var(--cc-foco);
+    }
+
+.cat-check-texto {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+    .cat-check-texto strong {
+        color: var(--cc-titulo);
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .cat-check-texto small {
+        color: var(--cc-texto-tenue);
+        font-size: 12.5px;
+        line-height: 1.45;
+    }
+
+.cat-check input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 24px;
+    margin: 0;
+    border: 1px solid var(--cc-borde-control-hover);
+    border-radius: 999px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--cc-borde-control);
+    background-image:
+        radial-gradient(circle, #ffffff 0 8px, transparent 8.6px),
+        radial-gradient(circle, rgba(10, 25, 45, .28) 0 8.5px, transparent 10px);
+    background-repeat: no-repeat;
+    background-size: 22px 22px;
+    background-position: 0 center, 0 calc(50% + 1px);
+    cursor: pointer;
+    transition: background-color var(--cc-transicion), border-color var(--cc-transicion), background-position .18s ease;
+}
+
+    .cat-check input[type="checkbox"]:checked {
+        border-color: var(--cc-primario);
+        background-color: var(--cc-primario);
+        background-position: 20px center, 20px calc(50% + 1px);
+    }
+
+    .cat-check input[type="checkbox"]:focus-visible {
+        outline: none;
+    }
+
+@media (max-width: 1180px) {
+    .cat-panel-cabecera {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cat-filtros input {
+        flex: 1 1 220px;
+        width: auto;
+    }
+}
+
+@media (max-width: 680px) {
+    .cat-intro,
+    .cat-panel-cabecera {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .cat-filtros {
+        flex-direction: column;
+    }
+
+        .cat-filtros input,
+        .cat-filtros select {
+            width: 100%;
+        }
+
+    .cat-resumen {
+        gap: 10px;
+    }
+
+        .cat-contenido .cat-resumen article {
+            padding: 14px;
+        }
+
+    .cat-panel {
+        padding: 16px;
+    }
+
+    .cat-tabla-wrap {
+        margin: 0 -16px;
+    }
+
+    .cat-tabla :is(th, td):first-child {
+        padding-left: 16px;
+    }
+
+    .cat-pie {
+        margin: 0 -16px -16px;
+        padding: 12px 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .cat-resumen {
+        gap: 8px;
+    }
+
+        .cat-contenido .cat-resumen article {
+            padding: 12px;
+        }
+
+        .cat-contenido .cat-resumen span {
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .cat-contenido .cat-resumen strong {
+            font-size: 21px;
+        }
+}

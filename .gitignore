@@ -1,1 +1,25 @@
 .vs/
+*.user
+*.suo
+
+# Compilación .NET
+**/bin/
+**/obj/
+
+# Configuración local
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/Properties/serviceDependencies*.json
+
+# Archivos cargados por los usuarios
+**/wwwroot/uploads/**
+
+# Bases de datos locales
+*.mdf
+*.ldf
+*.bak
+*.bacpac
+
+# Archivos temporales
+*.cache
+*.log

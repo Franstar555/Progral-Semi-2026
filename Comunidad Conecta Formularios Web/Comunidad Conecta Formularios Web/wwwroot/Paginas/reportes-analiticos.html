@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+    <title>Centro de reportes | Comunidad Conecta</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/reportes-analiticos.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio">
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a>
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+        <div class="lateral-inferior"><div class="ayuda-card"><strong>Centro de análisis</strong><p>Indicadores calculados desde la base de datos.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div>
+    </aside>
+    <main class="zona-principal">
+        <header class="barra-superior"><div><p class="miga">COMUNIDAD / ANÁLISIS</p><h1>Centro de reportes</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+        <section class="contenido-inicio ra-contenido">
+            <div class="ra-intro"><div><span class="ra-eyebrow">INFORMACIÓN PARA DECIDIR</span><h2>Indicadores de la comunidad</h2><p>Diez reportes construidos con registros reales de SQL Server. Filtra un período, consulta los resultados o exporta cada reporte.</p></div><a href="/paginas/reportes.html" class="ra-btn-secundario">Gestión de reportes</a></div>
+            <section class="ra-filtros" aria-label="Filtros de período"><div><label for="desde">Desde</label><input type="date" id="desde"></div><div><label for="hasta">Hasta</label><input type="date" id="hasta"></div><button id="btnAplicar" class="ra-btn-principal" type="button">Aplicar filtros</button><button id="btnLimpiar" class="ra-btn-secundario" type="button">Últimos 12 meses</button><span id="estadoCarga" role="status" aria-live="polite">Cargando reportes...</span></section>
+            <section class="ra-resumen" aria-label="Resumen del período">
+                <article><span>Usuarios</span><strong id="kpiUsuarios">—</strong></article>
+                <article><span>Solicitudes</span><strong id="kpiSolicitudes">—</strong></article>
+                <article><span>Donaciones</span><strong id="kpiDonaciones">—</strong></article>
+                <article><span>Ayudas registradas</span><strong id="kpiAyudas">—</strong></article>
+            </section>
+            <div class="ra-seccion-titulo"><div><h2>Reportes disponibles</h2><p>Los resultados cambian según el período seleccionado.</p></div><button id="btnImprimir" class="ra-btn-secundario" type="button">Imprimir resumen</button></div>
+            <section id="contenedorReportes" class="ra-grid" aria-live="polite">
+                <div class="ra-cargando">Preparando reportes...</div>
+            </section>
+            <footer class="pie-inicio">Comunidad Conecta © 2026 · Información para una mejor gestión</footer>
+        </section>
+    </main>
+    <script src="/js/reportes-analiticos.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascotas | Comunidad Conecta</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modulos.css">
+    <link rel="stylesheet" href="/css/mascotas.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+
+<body class="pagina-inicio">
+
+    <!-- =========================================
+         BARRA LATERAL
+    ========================================== -->
+
+    <aside class="barra-lateral">
+
+        <a href="/paginas/inicio.html" class="marca">
+            <span class="marca-icono">CC</span>
+
+            <span class="marca-texto">
+                <strong>Comunidad</strong>
+                <strong>Conecta<span class="punto">.</span></strong>
+            </span>
+        </a>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+
+        <div class="lateral-inferior">
+
+            <div class="ayuda-card">
+                <strong>¿Necesitas ayuda?</strong>
+                <p>Estamos aquí para apoyarte.</p>
+            </div>
+
+            <a href="/"
+               class="enlace-menu enlace-salir"
+               id="btnCerrarSesion">
+
+                <span>↪</span> Cerrar sesión
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================================
+         CONTENIDO PRINCIPAL
+    ========================================== -->
+
+    <main class="zona-principal">
+
+        <header class="barra-superior">
+
+            <div>
+                <p class="miga">COMUNIDAD / GESTIÓN</p>
+                <h1>Mascotas</h1>
+            </div>
+
+            <a href="/paginas/perfil.html"
+               class="perfil enlace-perfil"
+               title="Ver mi perfil">
+
+                <div class="avatar">CC</div>
+
+                <div class="perfil-info">
+                    <strong>Mi cuenta</strong>
+                    <span>Ver mi perfil</span>
+                </div>
+
+            </a>
+
+        </header>
+
+
+        <section class="contenido-inicio">
+
+            <!-- =================================
+                 ENCABEZADO DEL MÓDULO
+            ================================== -->
+
+            <div class="modulo-intro">
+
+                <div>
+                    <h2>Comunidad animal</h2>
+
+                    <p>
+                        Administra reportes de mascotas perdidas,
+                        encontradas y en adopción.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-crear"
+                        id="btnNuevaMascota">
+
+                    <span>+</span> Nuevo reporte
+
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 RESUMEN DE REPORTES
+            ================================== -->
+
+            <section class="resumen-donaciones">
+
+                <article class="resumen-card">
+                    <span>Total de reportes</span>
+                    <strong id="totalMascotas">0</strong>
+                </article>
+
+                <article class="resumen-card">
+                    <span>Mascotas perdidas</span>
+                    <strong id="totalPerdidas">0</strong>
+                </article>
+
+                <article class="resumen-card">
+                    <span>En adopción</span>
+                    <strong id="totalAdopcion">0</strong>
+                </article>
+
+            </section>
+
+
+            <!-- =================================
+                 BÚSQUEDA Y FILTROS
+            ================================== -->
+
+            <section class="mascotas-herramientas">
+
+                <div class="busqueda">
+                    <span aria-hidden="true">⌕</span>
+
+                    <input type="search"
+                           id="buscarMascota"
+                           placeholder="Buscar por nombre, especie o ubicación..."
+                           aria-label="Buscar mascotas">
+                </div>
+
+                <select id="filtroEstado"
+                        aria-label="Filtrar por estado">
+
+                    <option value="">Todos los reportes</option>
+                    <option value="Perdida">Perdidas</option>
+                    <option value="Encontrada">Encontradas</option>
+                    <option value="En adopción">En adopción</option>
+
+                </select>
+
+                <select id="filtroEspecie"
+                        aria-label="Filtrar por especie">
+
+                    <option value="">Todas las especies</option>
+                    <option value="Perro">Perros</option>
+                    <option value="Gato">Gatos</option>
+                    <option value="Otro">Otros</option>
+
+                </select>
+
+                <button type="button"
+                        id="btnLimpiarFiltros"
+                        class="btn-limpiar-filtros">
+                    Limpiar filtros
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 GALERÍA DE MASCOTAS
+            ================================== -->
+
+            <div class="galeria-cabecera">
+
+                <h2>Reportes de la comunidad</h2>
+
+                <span id="contadorMascotas">
+                    0 resultados
+                </span>
+
+            </div>
+
+            <section class="galeria-mascotas"
+                     id="galeriaMascotas"
+                     aria-label="Reportes de mascotas">
+            </section>
+
+
+            <!-- =================================
+                 PIE DE PÁGINA
+            ================================== -->
+
+            <footer class="pie-inicio">
+                Comunidad Conecta © 2026 · Unidos para ayudar
+            </footer>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         MODAL: NUEVO REPORTE / EDITAR
+    ========================================== -->
+
+    <dialog id="modalMascota" class="modal">
+
+        <form id="formMascota">
+
+            <!-- ENCABEZADO DEL MODAL -->
+
+            <div class="modal-cabecera">
+
+                <div>
+                    <p class="miga">GESTIÓN DE REGISTROS</p>
+                    <h2 id="tituloModal">Nuevo reporte</h2>
+                </div>
+
+                <button type="button"
+                        class="btn-cerrar"
+                        id="btnCerrar"
+                        aria-label="Cerrar">
+
+                    ×
+
+                </button>
+
+            </div>
+
+
+            <!-- IDENTIFICADOR -->
+
+            <input type="hidden" id="mascotaId">
+
+
+            <!-- =================================
+                 CAMPOS DEL FORMULARIO
+            ================================== -->
+
+            <div class="form-grid">
+
+                <!-- NOMBRE -->
+
+                <div class="campo">
+
+                    <label for="nombreMascota">
+                        Nombre
+                    </label>
+
+                    <input type="text"
+                           id="nombreMascota"
+                           maxlength="50"
+                           placeholder="Nombre de la mascota">
+
+                </div>
+
+
+                <!-- USUARIO REPORTANTE -->
+
+                <div class="campo">
+
+                    <label for="usuarioMascota">
+                        Usuario reportante
+                    </label>
+
+                    <select id="usuarioMascota">
+
+                        <option value="">
+                            Sin usuario asignado
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- ESPECIE -->
+
+                <div class="campo">
+
+                    <label for="especieMascota">
+                        Especie
+                    </label>
+
+                    <select id="especieMascota" required>
+
+                        <option value="">
+                            Selecciona una especie
+                        </option>
+
+                        <option value="Perro">Perro</option>
+                        <option value="Gato">Gato</option>
+                        <option value="Otro">Otro</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- RAZA -->
+
+                <div class="campo">
+
+                    <label for="razaMascota">
+                        Raza
+                    </label>
+
+                    <input type="text"
+                           id="razaMascota"
+                           maxlength="50"
+                           placeholder="Raza de la mascota">
+
+                </div>
+
+
+                <!-- COLOR -->
+
+                <div class="campo">
+
+                    <label for="colorMascota">
+                        Color
+                    </label>
+
+                    <input type="text"
+                           id="colorMascota"
+                           maxlength="50"
+                           placeholder="Color de la mascota">
+
+                </div>
+
+
+                <!-- ESTADO -->
+
+                <div class="campo">
+
+                    <label for="estadoMascota">
+                        Tipo de reporte
+                    </label>
+
+                    <select id="estadoMascota" required>
+
+                        <option value="Perdida">
+                            Perdida
+                        </option>
+
+                        <option value="Encontrada">
+                            Encontrada
+                        </option>
+
+                        <option value="En adopción">
+                            En adopción
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- FECHA -->
+
+                <div class="campo">
+
+                    <label for="fechaMascota">
+                        Fecha del reporte
+                    </label>
+
+                    <input type="date"
+                           id="fechaMascota"
+                           required>
+
+                </div>
+
+
+                <!-- UBICACIÓN -->
+
+                <div class="campo">
+
+                    <label for="ubicacionMascota">
+                        Ubicación
+                    </label>
+
+                    <select id="ubicacionMascota">
+
+                        <option value="">
+                            Sin ubicación asignada
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- =================================
+                   FOTOGRAFÍA DE LA MASCOTA
+                ================================== -->
+
+                <div class="campo campo-completo campo-fotografia">
+
+                    <!-- Se conserva para almacenar la ruta de la imagen -->
+                    <input type="hidden" id="imagenMascota">
+
+                    <label for="archivoFotoMascota">
+                        Fotografía de la mascota
+                    </label>
+
+                    <div class="selector-foto-mascota">
+
+                        <input type="file"
+                               id="archivoFotoMascota"
+                               class="input-archivo-mascota"
+                               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                        <label for="archivoFotoMascota"
+                               class="btn-seleccionar-foto">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <path d="M12 16V4" />
+                                <path d="m7 9 5-5 5 5" />
+                                <path d="M20 16.5v3A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-3" />
+
+                            </svg>
+
+                            Seleccionar fotografía
+
+                        </label>
+
+                        <!-- Botón de eliminar junto al selector -->
+                        <button type="button"
+                                id="btnEliminarFotoMascota"
+                                class="btn-eliminar-foto-mascota"
+                                hidden>
+                            × Eliminar fotografía
+                        </button>
+
+                        <span id="nombreArchivoMascota"
+                              class="nombre-archivo-mascota"
+                              aria-live="polite">
+                            Sin archivos seleccionados
+                        </span>
+
+                    </div>
+
+                    <small class="campo-ayuda">
+                        Formatos: JPG, PNG y WEBP. Tamaño máximo: 5 MB.
+                    </small>
+
+                    <!-- Mensaje de eliminación pendiente -->
+                    <small id="estadoEliminarFotoMascota"
+                           class="estado-eliminar-foto"
+                           hidden>
+                        La fotografía se eliminará al guardar los cambios.
+                    </small>
+
+                    <!-- Vista previa independiente -->
+                    <div class="vista-previa-mascota"
+                         id="contenedorVistaPreviaMascota"
+                         hidden>
+
+                        <img id="vistaPreviaFotoMascota"
+                             alt="Vista previa de la fotografía de la mascota">
+
+                    </div>
+
+                </div>
+
+                <!-- DESCRIPCIÓN -->
+
+                <div class="campo campo-completo">
+
+                    <label for="descripcionMascota">
+                        Descripción
+                    </label>
+
+                    <textarea id="descripcionMascota"
+                              rows="4"
+                              maxlength="500"
+                              placeholder="Describe las características de la mascota..."></textarea>
+
+                </div>
+
+            </div>
+            <!-- =================================
+                 MENSAJES
+            ================================== -->
+
+            <p id="mensajeMascota"
+               class="mensaje"
+               role="status"
+               aria-live="polite">
+
+            </p>
+
+
+            <!-- =================================
+                 BOTONES DEL FORMULARIO
+            ================================== -->
+
+            <div class="modal-acciones">
+
+                <button type="button"
+                        class="btn-cancelar"
+                        id="btnCancelar">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="btn-crear">
+
+                    Guardar reporte
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
+         MODAL: DETALLES DE MASCOTA
+    ========================================== -->
+
+    <dialog id="modalDetalles" class="modal">
+
+        <div class="modal-cabecera">
+
+            <div>
+                <p class="miga">DETALLES DEL REPORTE</p>
+                <h2 id="detalleTitulo">Mascota</h2>
+            </div>
+
+            <button type="button"
+                    class="btn-cerrar"
+                    id="btnCerrarDetalle"
+                    aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="contenidoDetalles"
+             class="detalles-contenido">
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="/js/mascotas.js"></script>
+    <script src="/js/sesion.js"></script>
+
+</body>
+</html>

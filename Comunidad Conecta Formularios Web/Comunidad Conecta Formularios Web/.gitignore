@@ -1,0 +1,15 @@
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+appsettings.Development.json
+appsettings.Local.json
+Properties/serviceDependencies*.json
+wwwroot/uploads/**
+*.mdf
+*.ldf
+*.bak
+*.bacpac
+*.log
+*.cache

@@ -1,0 +1,127 @@
+/* =========================================
+   CATÁLOGOS: HABILIDADES Y UBICACIONES
+   Complementa categorias.css (prefijo cat-)
+========================================= */
+
+.cat-detalle {
+    display: block;
+    margin-top: 5px;
+}
+
+/* Coordenadas y ubicación actual */
+
+.cat-grupo {
+    display: grid;
+    gap: 14px;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--cc-borde);
+    border-radius: var(--cc-radio-md);
+    background: var(--cc-superficie-suave);
+}
+
+    .cat-grupo > legend {
+        float: left;
+        width: 100%;
+        padding: 0;
+    }
+
+.cat-coordenadas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.cat-btn-ubicacion {
+    justify-self: start;
+    position: relative;
+}
+
+    .cat-btn-ubicacion svg {
+        flex: 0 0 auto;
+        width: 17px;
+        height: 17px;
+        color: var(--cc-marca);
+    }
+
+    .cat-btn-ubicacion:disabled {
+        opacity: .75;
+        cursor: progress;
+    }
+
+        .cat-btn-ubicacion:disabled svg {
+            visibility: hidden;
+        }
+
+        .cat-btn-ubicacion:disabled::before {
+            content: "";
+            position: absolute;
+            left: 16px;
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--cc-primario-suave-borde);
+            border-top-color: var(--cc-primario);
+            border-radius: 50%;
+            animation: cat-girar .8s linear infinite;
+        }
+
+@keyframes cat-girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cat-nota {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--cc-info-borde);
+    border-radius: var(--cc-radio);
+    background: var(--cc-info-fondo);
+    color: var(--cc-texto-secundario);
+    font-size: 12.5px;
+    line-height: 1.5;
+}
+
+    .cat-nota svg {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        margin-top: 1px;
+        color: var(--cc-info);
+    }
+
+/* Perfiles que registran una habilidad */
+
+.cat-modal-contenido .cat-tabla-wrap {
+    margin: -2px 0 0;
+    border: 1px solid var(--cc-borde);
+    border-radius: var(--cc-radio-md);
+}
+
+.cat-modal-contenido .cat-tabla {
+    min-width: 520px;
+}
+
+@media (max-width: 560px) {
+    .cat-coordenadas {
+        grid-template-columns: 1fr;
+    }
+
+    .cat-btn-ubicacion {
+        justify-self: stretch;
+    }
+
+    .cat-grupo {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-btn-ubicacion:disabled::before {
+        animation-duration: 2.4s;
+    }
+}

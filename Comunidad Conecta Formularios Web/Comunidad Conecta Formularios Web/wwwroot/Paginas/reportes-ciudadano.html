@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+    <title>Reportar un problema | Comunidad Conecta</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/ciudadano-modulos.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio pagina-ciudadano">
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio-ciudadano.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a>
+        <p class="menu-titulo">MI ESPACIO</p>
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio-ciudadano.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <a href="/paginas/oportunidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Para mí</a>
+            <a href="/paginas/solicitar-ayuda.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitar ayuda</a>
+            <a href="/paginas/ofrecer-ayuda-ciudadano.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofrecer ayuda</a>
+            <a href="/paginas/donaciones-ciudadano.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes-ciudadano.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">⚑</span> Reportar problema</a>
+            <a href="/paginas/mascotas-ciudadano.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <a href="/paginas/actividades-ciudadano.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+        <div class="lateral-inferior"><div class="ayuda-card"><strong>Tu voz cuenta</strong><p>Reportar a tiempo ayuda a resolver los problemas del barrio.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div>
+    </aside>
+    <main class="zona-principal">
+        <header class="barra-superior"><div><p class="miga">COMUNIDAD / PARTICIPACIÓN</p><h1>Reportar un problema</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+        <section class="cm-contenido">
+            <div class="cm-intro">
+                <div>
+                    <span class="cm-etiqueta">REPORTES COMUNITARIOS</span>
+                    <h2>Informa una situación de tu comunidad</h2>
+                    <p>Reporta alumbrado dañado, acumulación de basura, fugas u otras situaciones. El equipo administrador revisará cada reporte y actualizará su estado.</p>
+                </div>
+                <button type="button" class="cm-btn" id="btnNuevo">+ Nuevo reporte</button>
+            </div>
+
+            <section class="cm-resumen">
+                <article><span>Mis reportes</span><strong id="total">0</strong></article>
+                <article><span>Pendientes o en seguimiento</span><strong id="abiertos">0</strong></article>
+                <article><span>Resueltos</span><strong id="resueltos">0</strong></article>
+            </section>
+
+            <section class="cm-panel">
+                <div class="cm-panel-cabecera">
+                    <div><h2>Mis reportes</h2><p>Puedes editar o retirar un reporte mientras siga pendiente de revisión.</p></div>
+                    <div class="cm-filtros">
+                        <input type="search" id="buscar" placeholder="Buscar en mis reportes..." aria-label="Buscar en mis reportes">
+                        <select id="filtroEstado" aria-label="Filtrar por estado">
+                            <option value="">Todos los estados</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="En seguimiento">En seguimiento</option>
+                            <option value="Resuelto">Resuelto</option>
+                        </select>
+                    </div>
+                </div>
+                <p id="mensajePagina" class="cm-mensaje" role="status" aria-live="polite"></p>
+                <div id="lista" class="cm-lista"><p class="cm-cargando">Cargando tus reportes...</p></div>
+            </section>
+
+            <div class="cm-notice"><strong>Privacidad y seguimiento</strong>Tu reporte queda asociado a tu cuenta. Solo tú y el equipo administrador pueden ver tus datos; la fecha de resolución se registra cuando el reporte se marca como Resuelto.</div>
+            <footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer>
+        </section>
+    </main>
+
+    <dialog id="modal" class="cm-modal">
+        <form id="form" class="cm-form">
+            <div class="cm-modal-cabecera"><div><p class="miga">MI PARTICIPACIÓN</p><h2 id="tituloModal">Nuevo reporte</h2></div><button type="button" id="cerrar" class="cm-cerrar" aria-label="Cerrar">×</button></div>
+            <input type="hidden" id="id">
+            <div class="cm-campo"><label for="categoria">Categoría</label><select id="categoria" required><option value="">Cargando categorías...</option></select></div>
+            <div class="cm-campo"><label for="departamento">Departamento</label><select id="departamento" required><option value="">Cargando departamentos...</option></select></div>
+            <div class="cm-campo"><label for="direccion">Dirección o punto de referencia</label><input id="direccion" maxlength="150" required placeholder="Ej. Calle principal frente a la escuela"></div>
+            <div class="cm-campo"><label for="descripcion">Descripción</label><textarea id="descripcion" rows="5" minlength="10" maxlength="500" required placeholder="Describe qué ocurre, desde cuándo y cualquier detalle útil..."></textarea><small>Entre 10 y 500 caracteres.</small></div>
+            <p id="mensajeForm" class="cm-mensaje" role="status"></p>
+            <div class="cm-modal-acciones"><button type="button" id="cancelar" class="cm-btn cm-btn-sec">Cancelar</button><button type="submit" id="guardar" class="cm-btn">Enviar reporte</button></div>
+        </form>
+    </dialog>
+
+    <script src="/js/ciudadano-api.js"></script>
+    <script src="/js/reportes-ciudadano.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

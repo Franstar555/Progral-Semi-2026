@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#172d50">
+    <title>Categorías | Comunidad Conecta</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modulos.css">
+    <link rel="stylesheet" href="/css/categorias.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+<body class="pagina-inicio">
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio.html" class="marca"><span class="marca-icono">CC</span><span class="marca-texto"><strong>Comunidad</strong><strong>Conecta<span class="punto">.</span></strong></span></a>
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+        <div class="lateral-inferior"><div class="ayuda-card"><strong>Catálogos del sistema</strong><p>Organiza las categorías utilizadas en las publicaciones.</p></div><a href="/" id="btnCerrarSesion" class="enlace-menu enlace-salir"><span>↪</span> Cerrar sesión</a></div>
+    </aside>
+    <main class="zona-principal">
+        <header class="barra-superior"><div><p class="miga">COMUNIDAD / CONFIGURACIÓN</p><h1>Mantenimiento de categorías</h1></div><a href="/paginas/perfil.html" class="perfil enlace-perfil"><div class="avatar">CC</div><div class="perfil-info"><strong>Mi cuenta</strong><span>Ver mi perfil</span></div></a></header>
+        <section class="contenido-inicio cat-contenido">
+            <div class="cat-intro"><div><span>CATÁLOGO COMPARTIDO</span><h2>Administra las categorías</h2><p>Las categorías organizan solicitudes, ofertas de ayuda, donaciones y reportes comunitarios. Desactiva las que ya no deban utilizarse; no se pueden eliminar mientras tengan publicaciones relacionadas.</p></div><button type="button" id="btnNuevaCategoria" class="cat-btn-principal">+ Nueva categoría</button></div>
+            <section class="cat-resumen"><article><span>Total</span><strong id="totalCategorias">0</strong></article><article><span>Activas</span><strong id="totalActivas">0</strong></article><article><span>Inactivas</span><strong id="totalInactivas">0</strong></article></section>
+            <section class="cat-panel"><div class="cat-panel-cabecera"><div><h2>Catálogo</h2><p>Busca, edita, activa o desactiva categorías.</p></div><div class="cat-filtros"><input id="buscarCategoria" type="search" placeholder="Buscar categoría..." aria-label="Buscar categoría"><select id="filtroEstado" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option value="true">Activas</option><option value="false">Inactivas</option></select></div></div>
+                <p id="mensajePagina" class="cat-mensaje" role="status" aria-live="polite"></p>
+                <div class="cat-tabla-wrap"><table class="cat-tabla"><thead><tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="tablaCategorias"><tr><td colspan="4" class="cat-vacio">Cargando categorías...</td></tr></tbody></table></div>
+                <div class="cat-pie"><span id="textoResultados">0 categorías</span><span>Los cambios se guardan directamente en SQL Server.</span></div>
+            </section>
+            <footer class="pie-inicio">Comunidad Conecta © 2026 · Unidos para ayudar</footer>
+        </section>
+    </main>
+    <dialog id="modalCategoria" class="cat-modal" aria-labelledby="tituloModal">
+        <form id="formCategoria">
+            <header class="cat-modal-cabecera">
+                <div>
+                    <p class="cat-modal-etiqueta">Gestión del catálogo</p>
+                    <h2 id="tituloModal">Nueva categoría</h2>
+                </div>
+                <button type="button" id="btnCerrarModal" class="cat-modal-cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+            </header>
+
+            <input type="hidden" id="categoriaId">
+
+            <div class="cat-campo">
+                <label for="nombreCategoria">Nombre <span class="cat-requerido" aria-hidden="true">*</span></label>
+                <input id="nombreCategoria" maxlength="50" required placeholder="Ej. Educación" autocomplete="off" aria-describedby="mensajeModal">
+                <div class="cat-campo-ayuda"><span class="cc-contador" data-contador-de="nombreCategoria" aria-hidden="true">0/50</span></div>
+            </div>
+
+            <div class="cat-campo">
+                <label for="descripcionCategoria">Descripción <span class="cat-opcional">(opcional)</span></label>
+                <textarea id="descripcionCategoria" maxlength="150" rows="3" placeholder="Describe brevemente el tipo de apoyo"></textarea>
+                <div class="cat-campo-ayuda"><span>Se muestra en el listado del catálogo.</span><span class="cc-contador" data-contador-de="descripcionCategoria" aria-hidden="true">0/150</span></div>
+            </div>
+
+            <label class="cat-check" for="estadoCategoria">
+                <span class="cat-check-texto">
+                    <strong>Categoría activa</strong>
+                    <small>Desactívala cuando ya no deba utilizarse en nuevas publicaciones.</small>
+                </span>
+                <input id="estadoCategoria" type="checkbox" role="switch" checked>
+            </label>
+
+            <p id="mensajeModal" class="cat-mensaje" role="status" aria-live="polite"></p>
+
+            <footer class="cat-modal-acciones">
+                <button type="button" id="btnCancelar" class="cat-btn-secundario">Cancelar</button>
+                <button type="submit" id="btnGuardar" class="cat-btn-principal">Guardar categoría</button>
+            </footer>
+        </form>
+    </dialog>
+    <script src="/js/categorias.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

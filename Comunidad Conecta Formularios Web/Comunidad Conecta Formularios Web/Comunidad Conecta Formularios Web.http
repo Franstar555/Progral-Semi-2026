@@ -1,0 +1,21 @@
+@ComunidadConecta_HostAddress = https://localhost:7290
+
+### Comprobar la conexión con SQL Server (no requiere sesión)
+GET {{ComunidadConecta_HostAddress}}/api/diagnostico/base-datos
+Accept: application/json
+
+### Catálogo público de departamentos
+GET {{ComunidadConecta_HostAddress}}/api/catalogos/departamentos
+Accept: application/json
+
+### Iniciar sesión (reemplace con una cuenta local de prueba)
+POST {{ComunidadConecta_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "ciudadano.prueba@comunidadconecta.test",
+  "contrasena": "ESCRIBA_AQUI_LA_CONTRASENA_DE_PRUEBA"
+}
+
+### Cerrar sesión
+POST {{ComunidadConecta_HostAddress}}/api/auth/logout

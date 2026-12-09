@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Comunidad Conecta</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+
+<body class="pagina-inicio">
+
+    <aside class="barra-lateral">
+        <a href="/paginas/inicio.html" class="marca">
+            <span class="marca-icono">CC</span>
+            <span class="marca-texto">
+                <strong>Comunidad</strong>
+                <strong>Conecta<span class="punto">.</span></strong>
+            </span>
+        </a>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+
+        <div class="lateral-inferior">
+            <div class="ayuda-card">
+                <strong>¿Necesitas ayuda?</strong>
+                <p>Estamos aquí para apoyarte.</p>
+            </div>
+
+            <a href="/"
+               id="btnCerrarSesion"
+               class="enlace-menu enlace-salir">
+                <span>↪</span> Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <main class="zona-principal">
+
+        <header class="barra-superior">
+            <div>
+                <p class="miga">COMUNIDAD / INICIO</p>
+                <h1>Panel principal</h1>
+            </div>
+
+            <a href="/paginas/perfil.html"
+               class="perfil enlace-perfil"
+               title="Ver mi perfil">
+
+                <div class="avatar">CC</div>
+
+                <div class="perfil-info">
+                    <strong>Mi cuenta</strong>
+                    <span>Ver mi perfil</span>
+                </div>
+
+            </a>
+        </header>
+
+        <section class="contenido-inicio">
+
+            <div class="banner-bienvenida">
+                <div>
+                    <span class="etiqueta-banner">UNIDOS PARA AYUDAR</span>
+                    <h2>¡Bienvenido a Comunidad Conecta!</h2>
+                    <p>
+                        Un pequeño gesto puede transformar la vida
+                        de alguien. Gracias por formar parte.
+                    </p>
+                </div>
+                <div class="banner-icono" aria-hidden="true">♡</div>
+            </div>
+
+            <div class="encabezado-seccion">
+                <div>
+                    <h2>Resumen general</h2>
+                    <p>Vista previa de la actividad comunitaria.</p>
+                </div>
+            </div>
+
+
+            <section class="estadisticas" aria-label="Resumen general">
+
+                <!-- DONACIONES -->
+                <a href="/paginas/donaciones.html"
+                   class="estadistica estadistica-enlace"
+                   aria-label="Ver módulo de donaciones">
+
+                    <div class="estadistica-icono verde">♡</div>
+                    <p>Donaciones</p>
+                    <strong id="totalDonaciones" aria-live="polite">--</strong>
+                    <span id="estadoDonaciones" role="status">
+                        Cargando datos...
+                    </span>
+
+                </a>
+
+                <!-- SOLICITUDES -->
+                <a href="/paginas/solicitudes.html"
+                   class="estadistica estadistica-enlace"
+                   aria-label="Ver módulo de solicitudes">
+
+                    <div class="estadistica-icono azul">▤</div>
+                    <p>Solicitudes</p>
+                    <strong id="totalSolicitudes" aria-live="polite">--</strong>
+                    <span id="estadoSolicitudes" role="status">
+                        Cargando datos...
+                    </span>
+
+                </a>
+
+                <!-- REPORTES DE MASCOTAS -->
+                <a href="/paginas/mascotas.html"
+                   class="estadistica estadistica-enlace"
+                   aria-label="Ver módulo de mascotas">
+
+                    <div class="estadistica-icono naranja">♧</div>
+                    <p>Reportes de mascotas</p>
+                    <strong id="totalMascotas" aria-live="polite">--</strong>
+                    <span id="estadoMascotas" role="status">
+                        Cargando datos...
+                    </span>
+
+                </a>
+
+                <!-- USUARIOS -->
+                <a href="/paginas/usuarios.html"
+                   class="estadistica estadistica-enlace"
+                   aria-label="Ver módulo de usuarios">
+
+                    <div class="estadistica-icono morado">♙</div>
+                    <p>Usuarios</p>
+                    <strong id="totalUsuarios" aria-live="polite">--</strong>
+                    <span id="estadoUsuarios" role="status">
+                        Cargando datos...
+                    </span>
+
+                </a>
+
+            </section>
+
+
+            <div class="encabezado-seccion accesos-titulo">
+                <div>
+                    <h2>Accesos rápidos</h2>
+                    <p>Selecciona el módulo que deseas consultar.</p>
+                </div>
+            </div>
+
+            <section class="accesos">
+
+                <a href="/paginas/donaciones.html" class="acceso-card">
+                    <div class="acceso-icono verde">♡</div>
+                    <h3>Donaciones</h3>
+                    <p>Consulta y administra las donaciones.</p>
+                    <span class="acceso-accion">Abrir módulo →</span>
+                </a>
+
+                <a href="/paginas/solicitudes.html" class="acceso-card">
+                    <div class="acceso-icono azul">▤</div>
+                    <h3>Solicitudes</h3>
+                    <p>Revisa las necesidades de la comunidad.</p>
+                    <span class="acceso-accion">Abrir módulo →</span>
+                </a>
+
+                <a href="/paginas/mascotas.html" class="acceso-card">
+                    <div class="acceso-icono naranja">♧</div>
+                    <h3>Mascotas</h3>
+                    <p>Consulta los reportes de mascotas.</p>
+                    <span class="acceso-accion">Abrir módulo →</span>
+                </a>
+
+                <a href="/paginas/usuarios.html" class="acceso-card">
+                    <div class="acceso-icono morado">♙</div>
+                    <h3>Usuarios</h3>
+                    <p>Consulta el área de administración de usuarios.</p>
+                    <span class="acceso-accion">Abrir módulo →</span>
+                </a>
+
+            </section>
+
+            <footer class="pie-inicio">
+                Comunidad Conecta © 2026 · Unidos para ayudar
+            </footer>
+
+        </section>
+    </main>
+    <script src="/js/inicio.js"></script>
+    <script src="/js/sesion.js"></script>
+</body>
+</html>

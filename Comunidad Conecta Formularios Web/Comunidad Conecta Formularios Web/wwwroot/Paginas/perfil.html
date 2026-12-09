@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | Comunidad Conecta</title>
+
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="stylesheet" href="/css/inicio.css">
+    <link rel="stylesheet" href="/css/modulos.css">
+    <link rel="stylesheet" href="/css/perfil.css">
+    <link rel="stylesheet" href="/css/tema.css" id="estilosTemaGlobal">
+    <link rel="stylesheet" href="/css/interfaz.css">
+    <script src="/js/interfaz.js"></script>
+</head>
+
+<body class="pagina-inicio">
+
+    <!-- BARRA LATERAL -->
+    <aside class="barra-lateral">
+
+        <a href="/paginas/inicio.html" class="marca">
+            <span class="marca-icono">CC</span>
+            <span class="marca-texto">
+                <strong>Comunidad</strong>
+                <strong>Conecta<span class="punto">.</span></strong>
+            </span>
+        </a>
+
+        <p class="menu-titulo">MENÚ PRINCIPAL</p>
+
+        <nav class="navegacion" aria-label="Menú principal">
+            <a href="/paginas/inicio.html" class="enlace-menu"><span aria-hidden="true">⌂</span> Inicio</a>
+            <p class="menu-seccion">GESTIÓN</p>
+            <a href="/paginas/solicitudes.html" class="enlace-menu"><span aria-hidden="true">▤</span> Solicitudes</a>
+            <a href="/paginas/ofrecer-ayuda.html" class="enlace-menu"><span aria-hidden="true">✚</span> Ofertas y ayudas</a>
+            <a href="/paginas/donaciones.html" class="enlace-menu"><span aria-hidden="true">♡</span> Donaciones</a>
+            <a href="/paginas/reportes.html" class="enlace-menu"><span aria-hidden="true">▣</span> Reportes comunitarios</a>
+            <a href="/paginas/actividades.html" class="enlace-menu"><span aria-hidden="true">▦</span> Actividades</a>
+            <a href="/paginas/mascotas.html" class="enlace-menu"><span aria-hidden="true">♧</span> Mascotas</a>
+            <p class="menu-seccion">CATÁLOGOS</p>
+            <a href="/paginas/categorias.html" class="enlace-menu"><span aria-hidden="true">▧</span> Categorías</a>
+            <a href="/paginas/habilidades.html" class="enlace-menu"><span aria-hidden="true">✦</span> Habilidades</a>
+            <a href="/paginas/ubicaciones.html" class="enlace-menu"><span aria-hidden="true">◎</span> Ubicaciones</a>
+            <a href="/paginas/usuarios.html" class="enlace-menu"><span aria-hidden="true">♙</span> Usuarios</a>
+            <p class="menu-seccion">ANÁLISIS</p>
+            <a href="/paginas/reportes-analiticos.html" class="enlace-menu"><span aria-hidden="true">▥</span> Centro de reportes</a>
+            <a href="/paginas/perfil.html" class="enlace-menu activo" aria-current="page"><span aria-hidden="true">◉</span> Mi perfil</a>
+        </nav>
+
+        <div class="lateral-inferior">
+
+            <div class="ayuda-card">
+                <strong>¿Necesitas ayuda?</strong>
+                <p>Estamos aquí para apoyarte.</p>
+            </div>
+
+            <a href="/" class="enlace-menu enlace-salir" id="btnCerrarSesion">
+                <span>↪</span> Cerrar sesión
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="zona-principal">
+
+        <header class="barra-superior">
+            <div>
+                <p class="miga">COMUNIDAD / CUENTA</p>
+                <h1>Mi perfil</h1>
+            </div>
+
+            <a href="/paginas/perfil.html"
+               class="perfil enlace-perfil"
+               title="Ver mi perfil">
+
+                <div class="avatar">CC</div>
+
+                <div class="perfil-info">
+                    <strong>Mi cuenta</strong>
+                    <span>Ver mi perfil</span>
+                </div>
+
+            </a>
+        </header>
+
+        <section class="contenido-inicio">
+
+            <!-- PRESENTACIÓN DEL PERFIL -->
+            <section class="perfil-resumen">
+
+                <div class="perfil-foto-contenedor">
+
+                    <div class="perfil-foto-vista" id="contenedorFoto">
+                        <span id="inicialesPerfil">CC</span>
+                    </div>
+
+                </div>
+
+                <div class="perfil-identidad">
+                    <p class="texto-superior">MI CUENTA</p>
+
+                    <h2 id="nombrePerfil">Nombre del usuario</h2>
+
+                    <p id="correoPerfil">correo@ejemplo.com</p>
+
+                    <div class="perfil-etiquetas">
+                        <span class="perfil-rol" id="rolUsuario">
+                            Usuario
+                        </span>
+
+                        <span class="perfil-fecha">
+                            Miembro desde:
+                            <strong id="fechaRegistro">--/--/----</strong>
+                        </span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- INFORMACIÓN PERSONAL -->
+            <section class="perfil-seccion">
+
+                <div class="perfil-seccion-cabecera">
+                    <div>
+                        <h2>Información personal</h2>
+                        <p>
+                            Administra los datos principales de tu cuenta.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="formPerfil">
+
+                    <div class="perfil-form-grid">
+
+                        <div class="campo">
+                            <label for="nombresUsuario">Nombres</label>
+                            <input type="text"
+                                   id="nombresUsuario"
+                                   maxlength="50"
+                                   placeholder="Tus nombres"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="apellidosUsuario">Apellidos</label>
+                            <input type="text"
+                                   id="apellidosUsuario"
+                                   maxlength="50"
+                                   placeholder="Tus apellidos"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="correoUsuario">Correo electrónico</label>
+                            <input type="email"
+                                   id="correoUsuario"
+                                   maxlength="100"
+                                   placeholder="correo@ejemplo.com"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefonoUsuario">Teléfono</label>
+                            <input type="tel"
+                                   id="telefonoUsuario"
+                                   maxlength="15"
+                                   placeholder="Tu número de teléfono">
+                        </div>
+
+                        <div class="campo">
+                            <label for="departamentoUsuario">Departamento</label>
+                            <select id="departamentoUsuario">
+                                <option value="">Selecciona tu departamento</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="direccionUsuario">Dirección</label>
+                            <input type="text"
+                                   id="direccionUsuario"
+                                   maxlength="150"
+                                   placeholder="Tu dirección">
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <div class="campo campo-completo">
+                                <label>Fortalezas y habilidades</label>
+
+                                <div id="habilidadesUsuario"
+                                     class="habilidades-opciones"
+                                     aria-live="polite">
+                                    <p>Cargando habilidades...</p>
+                                </div>
+
+                                <small class="campo-ayuda">
+                                    Selecciona las habilidades que describen tus conocimientos.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="campo campo-completo">
+                            <label for="biografiaUsuario">Biografía</label>
+
+                            <textarea id="biografiaUsuario"
+                                      rows="4"
+                                      maxlength="1000"
+                                      placeholder="Cuéntanos un poco sobre ti..."></textarea>
+                        </div>
+
+
+                        <div class="campo campo-completo campo-fotografia-perfil">
+
+                            <!-- Conserva la ruta registrada en SQL Server -->
+                            <input type="hidden" id="fotoUsuario">
+
+                            <label for="archivoFotoPerfil">
+                                Fotografía de perfil
+                            </label>
+
+                            <div class="selector-foto-perfil">
+
+                                <input type="file"
+                                       id="archivoFotoPerfil"
+                                       class="input-archivo-perfil"
+                                       accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+                                <label for="archivoFotoPerfil"
+                                       class="btn-seleccionar-foto-perfil">
+
+                                    <svg viewBox="0 0 24 24"
+                                         fill="none"
+                                         stroke="currentColor"
+                                         stroke-width="1.8"
+                                         stroke-linecap="round"
+                                         stroke-linejoin="round"
+                                         aria-hidden="true">
+
+                                        <path d="M12 16V4" />
+                                        <path d="m7 9 5-5 5 5" />
+                                        <path d="M20 16.5v3A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-3" />
+
+                                    </svg>
+
+                                    Seleccionar fotografía
+
+                                </label>
+
+                                <span id="nombreArchivoPerfil"
+                                      class="nombre-archivo-perfil"
+                                      aria-live="polite">
+
+                                    Sin archivos seleccionados
+
+                                </span>
+
+                            </div>
+
+                            <small class="campo-ayuda">
+                                Formatos permitidos: JPG, PNG y WEBP. Tamaño máximo: 5 MB.
+                                La fotografía aparecerá en tu perfil y en tu avatar.
+                            </small>
+
+                        </div>
+                    </div>
+
+                    <p id="mensajePerfil" class="mensaje" role="status"></p>
+
+                    <div class="perfil-acciones">
+
+                        <button type="button"
+                                class="btn-cancelar"
+                                id="btnCancelarPerfil">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="btn-crear">
+                            Guardar cambios
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- SEGURIDAD -->
+            <section class="perfil-seccion">
+
+                <div class="perfil-seccion-cabecera">
+                    <div>
+                        <h2>Seguridad de la cuenta</h2>
+                        <p>
+                            Actualiza tu contraseña para proteger tu cuenta.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="formContrasena">
+
+                    <div class="perfil-form-grid">
+
+                        <div class="campo campo-completo">
+                            <label for="contrasenaActual">
+                                Contraseña actual
+                            </label>
+
+                            <input type="password"
+                                   id="contrasenaActual"
+                                   autocomplete="current-password"
+                                   placeholder="Introduce tu contraseña actual"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="nuevaContrasena">
+                                Nueva contraseña
+                            </label>
+
+                            <input type="password"
+                                   id="nuevaContrasena"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   placeholder="Nueva contraseña"
+                                   required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="confirmarContrasena">
+                                Confirmar contraseña
+                            </label>
+
+                            <input type="password"
+                                   id="confirmarContrasena"
+                                   autocomplete="new-password"
+                                   minlength="8"
+                                   placeholder="Repite la contraseña"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <p id="mensajeContrasena" class="mensaje" role="status"></p>
+
+                    <div class="perfil-acciones">
+
+                        <button type="submit" class="btn-crear">
+                            Actualizar contraseña
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- INFORMACIÓN DE LA CUENTA -->
+            <section class="perfil-seccion perfil-cuenta">
+
+                <div class="perfil-seccion-cabecera">
+                    <div>
+                        <h2>Información de la cuenta</h2>
+                        <p>
+                            Datos de identificación y tipo de usuario.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="perfil-datos-cuenta">
+
+                    <div class="perfil-dato">
+                        <span>Identificador de usuario</span>
+                        <strong id="idUsuario">No disponible</strong>
+                    </div>
+
+                    <div class="perfil-dato">
+                        <span>Tipo de cuenta</span>
+                        <strong id="rolCuenta">No disponible</strong>
+                    </div>
+
+                    <div class="perfil-dato">
+                        <span>Fecha de registro</span>
+                        <strong id="registroCuenta">No disponible</strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="pie-inicio">
+                Comunidad Conecta © 2026 · Unidos para ayudar
+            </footer>
+
+        </section>
+    </main>
+    <script src="/js/sesion.js"></script>
+    <script src="/js/perfil.js"></script>
+</body>
+</html>
